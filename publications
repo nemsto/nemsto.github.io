@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications - Nemanja Stojanović</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Nemanja Stojanović, B. A. LIS <span style="font-size: 0.5em; font-weight: 300; color: var(--light-text);">(he/him)</span></h1>
+         <p style="margin-top: 5px;">Librarian & Information Architect • Freie Universität Berlin</p>
+        <div class="contact-container">
+            <div class="contact-item">
+                <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID" class="orcid-icon">
+                <a href="https://orcid.org/0009-0003-0570-0823" target="_blank">0009-0003-0570-0823</a>
+            </div>
+            
+            <span class="separator">•</span>
+
+            <div class="contact-item">
+                nemanja.stojanovic (at) student.hu-berlin.de
+            </div>
+        </div>
+
+        <nav style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <div>
+                <a href="en.html">About me</a>
+                <a href="experience.html">Experience</a>
+                <a href="publications.html" class="active">Publications</a>
+            </div>
+            <a href="publikationen.html" class="lang-switch">Deutsch</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2 id="projekte">Publications</h2>
+        
+        <div class="content-box">
+            <strong>Stojanović, N. (2025)</strong>. Provenienzforschung zu NS-Raubgut in Bibliotheken [Provenance Research on Nazi-Looted Assets in Libraries]. Berliner Handreichungen zur Bibliotheks- und Informationswissenschaft, 566.<br>
+            
+            <div style="margin-top: 10px;">
+                <a href="https://edoc.hu-berlin.de/collections/727648d3-78c8-4cc0-8556-5d80f75be349/search" target="_blank">edoc-Server</a> | 
+                <a href="https://doi.org/10.18452/35711" target="_blank">https://doi.org/10.18452/35711</a> | 
+                <a href="https://edoc.hu-berlin.de/server/api/core/bitstreams/3c5c2801-a7ec-404d-82c5-af274c706bbf/content" target="_blank">PDF</a>
+            </div>
+
+            <p style="margin-top: 20px; font-weight: bold;">Abstract:</p>
+            
+            <div style="margin-top: 10px; line-height: 1.6;">
+                This bachelor thesis examines the representation of provenance research on Nazi-looted assets in libraries based on a corpus of 70 German-language professional publications from 2014 to 2024. 53 libraries with 58 locations in German-speaking countries were identified as key actors. The research focus lies primarily in Germany and Austria, while no relevant projects could be identified in Switzerland. The analysis shows that the German Lost Art Foundation (Deutsches Zentrum Kulturgutverluste) acts as the defining funding institution in Germany. Methodologically, standardized procedures dominate, particularly systematic collection reviews and sampling in the form of "first checks" carried out within the framework of funding programs. Results are predominantly published in library catalogs or specialized databases. The literature identifies the difficult source situation and the complexity of identifying heirs or legal successors as central challenges. Furthermore, the study concludes that provenance research on Nazi-looted assets in libraries should be established as a permanent task, secured by permanent structures, common standards, and a sustainable research infrastructure.
+            </div>
+                
+            <span style="display: inline-flex; align-items: center; margin-top: 15px; opacity: 0.6;">
+                <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 16px; margin-right: 2px; filter: grayscale(100%);">
+                <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="BY" style="height: 16px; margin-right: 5px; filter: grayscale(100%);">
+                <span style="font-size: 0.85em;">CC BY 4.0</span>
+            </span>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div style="margin-bottom: 15px;">
+            &copy; 2026 Nemanja Stojanović
+        </div>
+        
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.6;">
+            <div style="display: flex; align-items: center; gap: 5px;">
+                <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 18px;">
+                <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 18px;">
+            </div>
+            <div style="font-size: 0.9em;">
+                Code & content licensed under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" style="text-decoration: none; color: inherit; font-weight: bold;">CC0 1.0</a>
+            </div>
+            <div style="font-size: 0.85em; margin-top: 5px; font-style: italic;">
+                Created with support from Google Gemini
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
