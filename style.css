@@ -7,8 +7,10 @@
     --light-text: #888;
     --border-color: #eee;
     --orcid-green: #A6CE39;
-    --gold-academic: #D4AF37; /* Kommando Gold */
+    --gold-academic: #D4AF37;
     --gold-soft: rgba(212, 175, 55, 0.08);
+    --skill-purple: #9b59b6;
+    --skill-blue: #3498db;
     --sidebar-width: 280px;
 }
 
@@ -149,7 +151,7 @@ details.featured-degree[open] {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 25px;
+    margin: 25px 0;
 }
 
 @keyframes popIn {
@@ -159,54 +161,79 @@ details.featured-degree[open] {
 
 .tag {
     display: inline-block;
-    padding: 5px 14px;
-    background-color: var(--bg-color);
-    border: 1px solid var(--border-color);
+    padding: 6px 15px;
     border-radius: 20px;
     font-size: 0.85em;
-    color: var(--secondary-text);
-    transition: all 0.2s ease;
-    cursor: default;
-    /* Animation */
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--header-text);
     opacity: 0;
     animation: popIn 0.4s ease-out forwards;
+    transition: all 0.3s ease;
+    cursor: default;
 }
 
-.tag:hover {
-    border-color: var(--orcid-green);
-    color: var(--orcid-green);
-    transform: translateY(-2px);
+/* Farbkategorien */
+.tag-spezialisierung { 
+    border-color: var(--skill-purple); 
+    background-color: rgba(155, 89, 182, 0.1); 
+    box-shadow: 0 0 10px rgba(155, 89, 182, 0.05);
 }
 
-.tag-featured {
-    font-size: 1.05em;
-    font-weight: 700;
-    color: var(--header-text);
-    border-color: var(--orcid-green);
-    background-color: rgba(166, 206, 57, 0.05);
+.tag-sehrgut { 
+    border-color: var(--gold-academic); 
+    background-color: rgba(212, 175, 55, 0.1); 
 }
 
-.tag-medium {
-    font-size: 0.95em;
-    font-weight: 600;
+.tag-ausgepraegt { 
+    border-color: var(--orcid-green); 
+    background-color: rgba(166, 206, 57, 0.1); 
 }
 
-/* Delays für den Domino-Effekt */
-.tag:nth-child(1) { animation-delay: 0.1s; }
-.tag:nth-child(2) { animation-delay: 0.15s; }
-.tag:nth-child(3) { animation-delay: 0.2s; }
-.tag:nth-child(4) { animation-delay: 0.25s; }
-.tag:nth-child(5) { animation-delay: 0.3s; }
-.tag:nth-child(6) { animation-delay: 0.35s; }
-.tag:nth-child(7) { animation-delay: 0.4s; }
-.tag:nth-child(8) { animation-delay: 0.45s; }
-.tag:nth-child(9) { animation-delay: 0.5s; }
-.tag:nth-child(10) { animation-delay: 0.55s; }
-.tag:nth-child(11) { animation-delay: 0.6s; }
-.tag:nth-child(12) { animation-delay: 0.65s; }
-.tag:nth-child(13) { animation-delay: 0.7s; }
-.tag:nth-child(14) { animation-delay: 0.75s; }
-.tag:nth-child(15) { animation-delay: 0.8s; }
+.tag-interesse { 
+    border-color: var(--skill-blue); 
+    background-color: rgba(52, 152, 219, 0.1); 
+}
+
+/* Hover-Zustände */
+.tag-spezialisierung:hover { background-color: var(--skill-purple); color: #fff; }
+.tag-sehrgut:hover { background-color: var(--gold-academic); color: #fff; }
+.tag-ausgepraegt:hover { background-color: var(--orcid-green); color: #fff; }
+.tag-interesse:hover { background-color: var(--skill-blue); color: #fff; }
+
+/* Dynamische Animationstaktung für bis zu 30 Tags */
+.tag:nth-child(n) { animation-delay: calc(0.06s * n); }
+
+/* Legende Styling */
+.skills-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 25px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.legend-item {
+    font-size: 0.8em;
+    color: var(--secondary-text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-purple { background-color: var(--skill-purple); }
+.dot-gold { background-color: var(--gold-academic); }
+.dot-green { background-color: var(--orcid-green); }
+.dot-blue { background-color: var(--skill-blue); }
 
 /* PUBLIKATIONEN SPEZIFISCH */
 .pub-links { display: flex; gap: 15px; flex-wrap: wrap; margin: 15px 0; font-size: 0.9em; }
@@ -222,20 +249,9 @@ details.featured-degree[open] {
     transition: all 0.2s;
 }
 
-.pub-abstract summary::before {
-    content: "";
-    font-size: 0.7em;
-    text-decoration: none;
-    display: inline-block;
-}
-
 details.pub-abstract[open] summary {
     color: var(--light-text);
     margin-bottom: 15px;
-}
-
-details.pub-abstract[open] summary::before {
-    content: "";
 }
 
 .abstract-text {
@@ -246,7 +262,6 @@ details.pub-abstract[open] summary::before {
 }
 
 @media (prefers-color-scheme: dark) {
-    .tag-featured { background-color: rgba(166, 206, 57, 0.15); }
     .pub-license img { filter: invert(0.8); }
 }
 
