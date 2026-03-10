@@ -152,6 +152,11 @@ details.featured-degree[open] {
     margin-top: 25px;
 }
 
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.8) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
 .tag {
     display: inline-block;
     padding: 5px 14px;
@@ -162,6 +167,9 @@ details.featured-degree[open] {
     color: var(--secondary-text);
     transition: all 0.2s ease;
     cursor: default;
+    /* Animation */
+    opacity: 0;
+    animation: popIn 0.4s ease-out forwards;
 }
 
 .tag:hover {
@@ -182,6 +190,23 @@ details.featured-degree[open] {
     font-size: 0.95em;
     font-weight: 600;
 }
+
+/* Delays für den Domino-Effekt */
+.tag:nth-child(1) { animation-delay: 0.1s; }
+.tag:nth-child(2) { animation-delay: 0.15s; }
+.tag:nth-child(3) { animation-delay: 0.2s; }
+.tag:nth-child(4) { animation-delay: 0.25s; }
+.tag:nth-child(5) { animation-delay: 0.3s; }
+.tag:nth-child(6) { animation-delay: 0.35s; }
+.tag:nth-child(7) { animation-delay: 0.4s; }
+.tag:nth-child(8) { animation-delay: 0.45s; }
+.tag:nth-child(9) { animation-delay: 0.5s; }
+.tag:nth-child(10) { animation-delay: 0.55s; }
+.tag:nth-child(11) { animation-delay: 0.6s; }
+.tag:nth-child(12) { animation-delay: 0.65s; }
+.tag:nth-child(13) { animation-delay: 0.7s; }
+.tag:nth-child(14) { animation-delay: 0.75s; }
+.tag:nth-child(15) { animation-delay: 0.8s; }
 
 /* PUBLIKATIONEN SPEZIFISCH */
 .pub-links { display: flex; gap: 15px; flex-wrap: wrap; margin: 15px 0; font-size: 0.9em; }
