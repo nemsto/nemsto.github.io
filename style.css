@@ -42,7 +42,7 @@ body {
     transition: background-color 0.3s, color 0.3s;
 }
 
-/* SEITENLEISTE (Fixed) */
+/* SEITENLEISTE */
 header.sidebar {
     width: var(--sidebar-width);
     height: 100vh;
@@ -53,12 +53,12 @@ header.sidebar {
     border-right: 1px solid var(--border-color);
     background-color: var(--bg-color);
     display: flex;
-    flex-direction: column; /* Erlaubt margin-top: auto für den Footer */
+    flex-direction: column;
     box-sizing: border-box;
     z-index: 100;
 }
 
-/* HAUPTINHALT (Scrollbar) */
+/* HAUPTINHALT */
 .main-content {
     margin-left: var(--sidebar-width);
     padding: 60px 80px;
@@ -108,14 +108,13 @@ nav.sidebar-nav a {
     color: var(--header-text) !important; 
     font-weight: 600; 
     transition: 0.2s;
-    font-size: 1em;
 }
 
 nav.sidebar-nav a:hover {
     color: var(--orcid-green) !important;
 }
 
-/* SPRACH-SWITCHER (Dezent) */
+/* SPRACH-SWITCHER */
 .lang-container {
     display: flex;
     gap: 8px;
@@ -129,7 +128,6 @@ nav.sidebar-nav a:hover {
     border-radius: 3px;
     text-decoration: none !important;
     color: var(--light-text) !important;
-    font-weight: 400;
 }
 
 .lang-switch:hover {
@@ -138,9 +136,9 @@ nav.sidebar-nav a:hover {
     color: white !important;
 }
 
-/* SIDEBAR FOOTER & KONTAKT */
+/* SIDEBAR FOOTER */
 .sidebar-footer {
-    margin-top: auto; /* Schiebt diesen Block nach ganz unten */
+    margin-top: auto; 
     padding-top: 30px;
 }
 
@@ -158,25 +156,49 @@ nav.sidebar-nav a:hover {
 
 .orcid-icon { width: 14px; margin-right: 8px; }
 
+/* DEZENTE LIZENZ-INFO */
 .legal-info {
-    font-size: 0.75em;
+    font-size: 0.65em; /* Schön klein */
     color: var(--light-text);
     line-height: 1.5;
     border-top: 1px solid var(--border-color);
     padding-top: 15px;
+    opacity: 0.6;
+    transition: opacity 0.3s;
 }
 
-/* INHALTS-STRECKEN (CV, etc.) */
+.legal-info:hover {
+    opacity: 1;
+}
+
+.legal-info img {
+    height: 12px;
+    filter: grayscale(1); /* Dezent in Graustufen */
+}
+
+/* Dark Mode Support für Icons */
+@media (prefers-color-scheme: dark) {
+    .legal-info img {
+        filter: grayscale(1) invert(1); /* Icons im Dark Mode hell machen */
+    }
+}
+
+.credit {
+    margin-top: 4px;
+    font-style: italic;
+}
+
+/* INHALT */
 .cv-item { display: flex; margin-bottom: 30px; }
 .cv-date { flex: 0 0 140px; font-weight: 700; color: var(--light-text); font-size: 0.8em; padding-top: 4px; }
 .cv-content { flex: 1; }
 .institution { color: var(--secondary-text); display: block; margin-top: 4px; font-style: italic; }
 
-/* ALLGEMEINE LINKS */
+/* LINKS */
 a { color: var(--link-color); text-decoration: underline; transition: 0.2s; }
 a:hover { background: var(--hover-bg); color: var(--header-text); text-decoration: none; }
 
-/* RESPONSIVE DESIGN */
+/* RESPONSIVE */
 @media (max-width: 900px) {
     body { display: block; }
     header.sidebar {
