@@ -198,7 +198,7 @@ details.featured-degree[open] {
 }
 
 .pub-abstract summary::before {
-    content: "▼ ";
+    content: "v ";
     font-size: 0.7em;
     text-decoration: none;
     display: inline-block;
@@ -210,7 +210,7 @@ details.pub-abstract[open] summary {
 }
 
 details.pub-abstract[open] summary::before {
-    content: "▲ ";
+    content: "> ";
 }
 
 .abstract-text {
