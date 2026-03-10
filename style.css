@@ -5,9 +5,6 @@
     --secondary-text: #555;
     --light-text: #888;
     --border-color: #eee;
-    --line-color: #444;
-    --accent-bg: #fff;
-    --hover-bg: #f9f9f9;
     --orcid-green: #A6CE39;
     --link-color: #7a9a23; 
     --sidebar-width: 280px;
@@ -21,9 +18,6 @@
         --secondary-text: #aaa;
         --light-text: #666;
         --border-color: #333;
-        --line-color: #888;
-        --accent-bg: #222;
-        --hover-bg: #2a2a2a;
         --link-color: #A6CE39;
     }
 }
@@ -34,12 +28,10 @@ body {
     font-size: 15px;
     line-height: 1.6;
     margin: 0;
-    padding: 0;
     color: var(--text-color);
     background-color: var(--bg-color);
     display: flex;
     min-height: 100vh;
-    transition: background-color 0.3s, color 0.3s;
 }
 
 /* SEITENLEISTE */
@@ -49,30 +41,24 @@ header.sidebar {
     position: fixed;
     left: 0;
     top: 0;
-    padding: 50px 35px;
+    padding: 40px 30px;
     border-right: 1px solid var(--border-color);
     background-color: var(--bg-color);
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    z-index: 100;
+    overflow-y: auto; /* Falls der Inhalt mal länger als der Schirm ist */
 }
 
-/* HAUPTINHALT */
-.main-content {
-    margin-left: var(--sidebar-width);
-    padding: 60px 80px;
-    max-width: 850px;
-    width: 100%;
-    box-sizing: border-box;
+/* BLÖCKE IN DER SIDEBAR */
+.sidebar-top {
+    margin-bottom: 30px;
 }
 
-/* TYPOGRAFIE */
 h1 { 
-    font-size: 1.4em;
+    font-size: 1.3em;
     margin: 0; 
     color: var(--header-text); 
-    font-weight: 700;
     line-height: 1.2;
 }
 
@@ -80,123 +66,80 @@ h1 {
     font-size: 0.85em;
     margin-top: 8px;
     color: var(--secondary-text);
-    line-height: 1.4;
 }
 
-h2 {
-    font-size: 1.1em;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 8px;
-    margin-top: 40px;
-    margin-bottom: 20px;
+/* KONTAKT (Direkt unter dem Namen) */
+.sidebar-contact {
+    font-size: 0.8em;
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
     color: var(--secondary-text);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
-/* NAVIGATION */
+.orcid-icon { width: 14px; margin-right: 8px; }
+
+/* NAVIGATION (Unter dem Kontakt) */
 nav.sidebar-nav {
-    margin-top: 35px;
+    margin-bottom: 40px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 nav.sidebar-nav a { 
     text-decoration: none; 
     color: var(--header-text) !important; 
     font-weight: 600; 
-    transition: 0.2s;
+    font-size: 0.95em;
 }
 
-nav.sidebar-nav a:hover {
-    color: var(--orcid-green) !important;
-}
+nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
 
 /* SPRACH-SWITCHER */
 .lang-container {
     display: flex;
-    gap: 8px;
-    margin-top: 10px;
+    gap: 6px;
+    margin-top: 5px;
 }
 
 .lang-switch {
-    font-size: 0.7em;
+    font-size: 0.75em;
     padding: 2px 6px;
-    border: 1px solid var(--light-text) !important; 
+    border: 1px solid var(--border-color) !important; 
     border-radius: 3px;
-    text-decoration: none !important;
     color: var(--light-text) !important;
+    text-decoration: none !important;
 }
 
-.lang-switch:hover {
-    background-color: var(--orcid-green) !important;
-    border-color: var(--orcid-green) !important;
-    color: white !important;
-}
-
-/* SIDEBAR FOOTER */
-.sidebar-footer {
-    margin-top: auto; 
-    padding-top: 30px;
-}
-
-.sidebar-contact {
-    font-size: 0.8em;
-    margin-bottom: 20px;
-}
-
-.contact-item {
-    display: flex;
-    align-items: center;
-    margin-bottom: 8px;
-    color: var(--secondary-text);
-}
-
-.orcid-icon { width: 14px; margin-right: 8px; }
-
-/* DEZENTE LIZENZ-INFO */
+/* LIZENZ / LEGAL (Ganz unten im Stapel) */
 .legal-info {
-    font-size: 0.65em; /* Schön klein */
+    font-size: 0.65em;
     color: var(--light-text);
-    line-height: 1.5;
     border-top: 1px solid var(--border-color);
-    padding-top: 15px;
-    opacity: 0.6;
-    transition: opacity 0.3s;
-}
-
-.legal-info:hover {
-    opacity: 1;
+    padding-top: 20px;
 }
 
 .legal-info img {
-    height: 12px;
-    filter: grayscale(1); /* Dezent in Graustufen */
+    filter: grayscale(1);
 }
 
-/* Dark Mode Support für Icons */
 @media (prefers-color-scheme: dark) {
-    .legal-info img {
-        filter: grayscale(1) invert(1); /* Icons im Dark Mode hell machen */
-    }
+    .legal-info img { filter: grayscale(1) invert(1); }
 }
 
-.credit {
-    margin-top: 4px;
-    font-style: italic;
+/* HAUPTINHALT */
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 60px 80px;
+    max-width: 800px;
+    width: 100%;
+    box-sizing: border-box;
 }
-
-/* INHALT */
-.cv-item { display: flex; margin-bottom: 30px; }
-.cv-date { flex: 0 0 140px; font-weight: 700; color: var(--light-text); font-size: 0.8em; padding-top: 4px; }
-.cv-content { flex: 1; }
-.institution { color: var(--secondary-text); display: block; margin-top: 4px; font-style: italic; }
-
-/* LINKS */
-a { color: var(--link-color); text-decoration: underline; transition: 0.2s; }
-a:hover { background: var(--hover-bg); color: var(--header-text); text-decoration: none; }
 
 /* RESPONSIVE */
 @media (max-width: 900px) {
@@ -205,11 +148,9 @@ a:hover { background: var(--hover-bg); color: var(--header-text); text-decoratio
         width: 100%;
         height: auto;
         position: relative;
-        padding: 40px 20px;
+        padding: 30px 20px;
         border-right: none;
         border-bottom: 1px solid var(--border-color);
     }
     .main-content { margin-left: 0; padding: 40px 20px; }
-    nav.sidebar-nav { flex-direction: row; flex-wrap: wrap; margin-bottom: 20px; }
-    .sidebar-footer { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color); }
 }
