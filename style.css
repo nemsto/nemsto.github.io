@@ -66,12 +66,19 @@ nav.sidebar-nav { margin-bottom: 35px; display: flex; flex-direction: column; ga
 nav.sidebar-nav a { text-decoration: none; color: var(--header-text) !important; font-weight: 600; font-size: 0.95em; transition: color 0.2s; }
 nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
 
+/* SPRACH-SWITCHER */
 .lang-container { display: flex; gap: 6px; margin-top: 15px; }
 .lang-switch {
     font-size: 0.75em; padding: 2px 8px; border: 1px solid var(--border-color) !important;
     border-radius: 3px; color: var(--light-text) !important; text-decoration: none !important;
 }
-.lang-switch:hover { background-color: var(--orcid-green) !important; border-color: var(--orcid-green) !important; color: #fff !important; }
+
+/* KORREKTUR: Spezifischer Selektor für den Hover-Zustand */
+nav.sidebar-nav .lang-container a.lang-switch:hover { 
+    background-color: var(--orcid-green) !important; 
+    border-color: var(--orcid-green) !important; 
+    color: #ffffff !important; 
+}
 
 .legal-info { font-size: 0.65em; color: var(--light-text); border-top: 1px solid var(--border-color); padding-top: 20px; margin-top: auto; }
 .legal-info a { color: inherit !important; font-weight: bold; text-decoration: none; }
@@ -149,7 +156,7 @@ details.featured-degree[open] {
 
 @media (prefers-color-scheme: dark) {
     .skill-category { background-color: rgba(255,255,255,0.03); }
-    .pub-license img { filter: invert(0.8); } /* Macht Logos im Dark Mode besser sichtbar */
+    .pub-license img { filter: invert(0.8); }
 }
 
 /* 8. RESPONSIVE */
