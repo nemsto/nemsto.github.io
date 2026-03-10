@@ -47,6 +47,7 @@ header.sidebar {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
+    z-index: 100;
 }
 
 /* TYPOGRAFIE & TITEL */
@@ -60,7 +61,6 @@ h1 {
     font-weight: 700;
 }
 
-/* Für B. A. LIS • (er/ihm) */
 .title-pronouns {
     display: block;
     font-size: 0.75em; 
@@ -141,15 +141,16 @@ nav.sidebar-nav a:hover {
 header.sidebar nav.sidebar-nav .lang-container a.lang-switch:hover {
     background-color: var(--orcid-green) !important;
     border-color: var(--orcid-green) !important;
-    color: #ffffff !important; /* Jetzt wird es garantiert weiß */
+    color: #ffffff !important;
 }
 
-/* LIZENZ / LEGAL */
+/* LIZENZ / LEGAL SIDEBAR */
 .legal-info {
     font-size: 0.65em;
     color: var(--light-text);
     border-top: 1px solid var(--border-color);
     padding-top: 20px;
+    margin-top: auto; /* Schiebt Info nach ganz unten */
 }
 
 .legal-info a {
@@ -164,11 +165,11 @@ header.sidebar nav.sidebar-nav .lang-container a.lang-switch:hover {
     vertical-align: middle;
 }
 
-/* HAUPTINHALT & ALLGEMEINE LINKS */
+/* HAUPTINHALT */
 .main-content {
     margin-left: var(--sidebar-width);
     padding: 60px 80px;
-    max-width: 800px;
+    max-width: 900px;
     width: 100%;
     box-sizing: border-box;
 }
@@ -182,12 +183,114 @@ header.sidebar nav.sidebar-nav .lang-container a.lang-switch:hover {
     color: var(--header-text) !important;
 }
 
-/* MOBILE FOOTER & RESPONSIVE */
-.mobile-footer { display: none; }
+/* TIMELINE (ANSATZ 2) */
+.timeline-container {
+    position: relative;
+    padding-left: 40px;
+    margin-top: 30px;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background-color: var(--border-color);
+}
+
+.cv-item {
+    position: relative;
+    margin-bottom: 45px;
+}
+
+.cv-item::before {
+    content: '';
+    position: absolute;
+    left: -40px; 
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--orcid-green);
+    border: 3px solid var(--bg-color);
+    z-index: 2;
+}
+
+.cv-date {
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--orcid-green);
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+}
+
+.cv-content details {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 15px;
+    transition: all 0.3s ease;
+}
+
+.cv-content details[open] {
+    background-color: rgba(166, 206, 57, 0.03); 
+    border-color: var(--orcid-green);
+}
+
+.summary-header strong {
+    font-size: 1.05em;
+    display: block;
+    color: var(--header-text);
+}
+
+.institution {
+    display: block;
+    font-size: 0.9em;
+    color: var(--secondary-text);
+    margin: 4px 0;
+}
+
+.details-toggle {
+    font-size: 0.75em;
+    color: var(--light-text);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.work-details-content ul {
+    margin: 15px 0 0 0;
+    padding-left: 18px;
+    font-size: 0.95em;
+}
+
+.work-details-content li {
+    margin-bottom: 8px;
+}
+
+/* FÄHIGKEITEN GRID */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.skill-category {
+    font-size: 0.9em;
+    padding: 15px;
+    background-color: rgba(0,0,0,0.02);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
 
 @media (prefers-color-scheme: dark) {
-    .legal-info img, .mobile-footer img { filter: grayscale(1) invert(1); }
+    .skill-category { background-color: rgba(255,255,255,0.03); }
 }
+
+/* RESPONSIVE */
+.mobile-footer { display: none; }
 
 @media (max-width: 900px) {
     body { display: block; }
@@ -199,8 +302,11 @@ header.sidebar nav.sidebar-nav .lang-container a.lang-switch:hover {
         border-right: none;
         border-bottom: 1px solid var(--border-color);
     }
-    header.sidebar .legal-info { display: none; }
     .main-content { margin-left: 0; padding: 40px 20px; }
+    
+    .timeline-container { padding-left: 0; }
+    .timeline-container::before, .cv-item::before { display: none; }
+    
     .mobile-footer {
         display: block;
         margin-top: 60px;
@@ -209,5 +315,4 @@ header.sidebar nav.sidebar-nav .lang-container a.lang-switch:hover {
         font-size: 0.65em;
         color: var(--light-text);
     }
-    .mobile-footer a { color: var(--light-text) !important; font-weight: bold; }
 }
