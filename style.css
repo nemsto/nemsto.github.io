@@ -1,3 +1,4 @@
+/* 1. VARIABLEN & RESET */
 :root {
     --bg-color: #fdfdfd;
     --text-color: #333;
@@ -6,7 +7,7 @@
     --light-text: #888;
     --border-color: #eee;
     --orcid-green: #A6CE39;
-    --gold-academic: #D4AF37; /* Das Kommando Gold */
+    --gold-academic: #D4AF37; /* Kommando Gold */
     --gold-soft: rgba(212, 175, 55, 0.08);
     --sidebar-width: 280px;
 }
@@ -23,7 +24,8 @@
     }
 }
 
-/* GRUNDLAYOUT */
+* { box-sizing: border-box; }
+
 body {
     font-family: 'Fira Sans', sans-serif;
     font-size: 15px;
@@ -35,7 +37,7 @@ body {
     min-height: 100vh;
 }
 
-/* SEITENLEISTE */
+/* 2. SEITENLEISTE */
 header.sidebar {
     width: var(--sidebar-width);
     height: 100vh;
@@ -46,17 +48,16 @@ header.sidebar {
     background-color: var(--bg-color);
     display: flex;
     flex-direction: column;
-    box-sizing: border-box;
     z-index: 100;
 }
 
+.sidebar-top { margin-bottom: 25px; }
 h1 { font-size: 1.35em; margin: 0; color: var(--header-text); line-height: 1.2; font-weight: 700; }
 .title-pronouns { display: block; font-size: 0.75em; font-weight: 400; color: var(--secondary-text); margin-top: 4px; }
 .subtitle { font-size: 0.85em; margin-top: 12px; color: var(--secondary-text); line-height: 1.4; }
 
-/* NAVIGATION & KONTAKT */
 .sidebar-contact { font-size: 0.8em; margin: 25px 0; }
-.contact-item { display: flex; align-items: center; margin-bottom: 6px; color: var(--secondary-text); }
+.contact-item { display: flex; align-items: center; margin-bottom: 8px; color: var(--secondary-text); }
 .contact-item a { color: inherit !important; text-decoration: none; }
 .contact-item a:hover { color: var(--orcid-green) !important; }
 .orcid-icon { width: 14px; margin-right: 8px; }
@@ -65,7 +66,6 @@ nav.sidebar-nav { margin-bottom: 35px; display: flex; flex-direction: column; ga
 nav.sidebar-nav a { text-decoration: none; color: var(--header-text) !important; font-weight: 600; font-size: 0.95em; transition: color 0.2s; }
 nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
 
-/* SPRACH-SWITCHER */
 .lang-container { display: flex; gap: 6px; margin-top: 15px; }
 .lang-switch {
     font-size: 0.75em; padding: 2px 8px; border: 1px solid var(--border-color) !important;
@@ -73,15 +73,14 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
 }
 .lang-switch:hover { background-color: var(--orcid-green) !important; border-color: var(--orcid-green) !important; color: #fff !important; }
 
-/* LIZENZ / LEGAL */
 .legal-info { font-size: 0.65em; color: var(--light-text); border-top: 1px solid var(--border-color); padding-top: 20px; margin-top: auto; }
 .legal-info a { color: inherit !important; font-weight: bold; text-decoration: none; }
 
-/* HAUPTINHALT */
-.main-content { margin-left: var(--sidebar-width); padding: 60px 80px; max-width: 900px; width: 100%; box-sizing: border-box; }
+/* 3. HAUPTINHALT */
+.main-content { margin-left: var(--sidebar-width); padding: 60px 80px; max-width: 900px; width: 100%; }
 .main-content a { color: var(--orcid-green) !important; text-decoration: underline; }
 
-/* TIMELINE & DETAILS */
+/* 4. TIMELINE & KARTEN */
 .timeline-container { position: relative; padding-left: 40px; margin-top: 30px; }
 .timeline-container::before { content: ''; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 2px; background-color: var(--border-color); }
 
@@ -93,34 +92,62 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
 
 .cv-date { font-size: 0.85em; font-weight: 700; color: var(--orcid-green); margin-bottom: 8px; display: block; text-transform: uppercase; }
 
-/* Entfernt das Browser-Dreieck */
-summary { list-style: none; cursor: pointer; }
-summary::-webkit-details-marker { display: none; }
+/* 5. DETAILS & SUMMARY (DREIECK-FIX) */
+summary { 
+    list-style: none; 
+    cursor: pointer; 
+    display: block; /* Fix für Chrome/Safari */
+}
+summary::-webkit-details-marker { display: none; } /* Chrome/Safari */
+summary::marker { content: ""; } /* Firefox */
 
-.cv-content details, .pub-card { border: 1px solid var(--border-color); border-radius: 6px; padding: 15px; transition: all 0.3s ease; }
-.cv-content details[open] { background-color: rgba(166, 206, 57, 0.03); border-color: var(--orcid-green); }
+.cv-content details, .pub-card { 
+    border: 1px solid var(--border-color); 
+    border-radius: 6px; 
+    padding: 15px; 
+    transition: all 0.3s ease; 
+    background-color: transparent;
+}
 
-/* GOLDENDE HERVORHEBUNG (B.A. ABSCHLUSS) */
-.featured-degree {
+/* Verhalten für grüne Boxen (Standard) */
+.cv-content details[open]:not(.featured-degree) { 
+    background-color: rgba(166, 206, 57, 0.03); 
+    border-color: var(--orcid-green); 
+}
+
+/* 6. GOLDENDE HERVORHEBUNG (B.A. ABSCHLUSS) */
+details.featured-degree, .featured-degree {
     border: 1px solid var(--gold-academic) !important;
     border-left: 5px solid var(--gold-academic) !important;
     background-color: var(--gold-soft) !important;
 }
-.featured-degree[open] { background-color: var(--gold-soft) !important; }
-.highlight-star { color: var(--gold-academic); margin-left: 5px; font-size: 1.1em; vertical-align: middle; }
 
+details.featured-degree[open] {
+    background-color: var(--gold-soft) !important;
+    border-color: var(--gold-academic) !important;
+}
+
+.highlight-star { 
+    color: var(--gold-academic); 
+    margin-left: 5px; 
+    font-size: 1.1em; 
+    vertical-align: middle; 
+}
+
+/* TEXT-ELEMENTE IN DEN KARTEN */
 .summary-header strong { font-size: 1.05em; display: block; color: var(--header-text); }
 .institution { display: block; font-size: 0.9em; color: var(--secondary-text); margin: 4px 0; }
 .details-toggle { font-size: 0.75em; color: var(--light-text); text-decoration: underline; }
 
-/* FÄHIGKEITEN & PUBLIKATIONEN */
+/* 7. FÄHIGKEITEN & PUBLIKATIONEN */
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 25px; }
 .skill-category { font-size: 0.9em; padding: 15px; background-color: rgba(0,0,0,0.02); border-radius: 6px; border: 1px solid var(--border-color); }
 
-.pub-links { display: flex; gap: 15px; flex-wrap: wrap; margin: 15px 0; font-size: 0.9em; }
-.pub-license { display: flex; align-items: center; gap: 5px; margin-top: 20px; padding-top: 15px; border-top: 1px dashed var(--border-color); opacity: 0.7; font-size: 0.75em; }
+@media (prefers-color-scheme: dark) {
+    .skill-category { background-color: rgba(255,255,255,0.03); }
+}
 
-/* RESPONSIVE */
+/* 8. RESPONSIVE */
 @media (max-width: 900px) {
     body { display: block; }
     header.sidebar { width: 100%; height: auto; position: relative; padding: 30px 20px; border-right: none; border-bottom: 1px solid var(--border-color); }
