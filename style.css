@@ -53,16 +53,27 @@ header.sidebar {
 .sidebar-top { margin-bottom: 25px; }
 
 h1 { 
-    font-size: 1.3em;
+    font-size: 1.35em; /* Name etwas prominenter */
     margin: 0; 
     color: var(--header-text); 
     line-height: 1.2;
+    font-weight: 700;
+}
+
+/* NEU: Für B. A. LIS • (er/ihm) */
+.title-pronouns {
+    display: block;
+    font-size: 0.75em; /* Ähnlich groß wie der Name davor */
+    font-weight: 400;
+    color: var(--secondary-text);
+    margin-top: 4px;
 }
 
 .subtitle {
     font-size: 0.85em;
-    margin-top: 8px;
+    margin-top: 12px;
     color: var(--secondary-text);
+    line-height: 1.4;
 }
 
 /* KONTAKT */
@@ -123,15 +134,15 @@ nav.sidebar-nav a:hover {
     border-radius: 3px;
     color: var(--light-text) !important;
     text-decoration: none !important;
-    background-color: transparent;
+    background-color: transparent !important;
     transition: all 0.2s ease;
 }
 
-/* DER FIX FÜR DIE WEISSE SCHRIFT */
-.lang-switch:hover {
+/* DER FIX: Spezifischer Selektor, um die Farbe auf Weiß zu zwingen */
+header.sidebar nav.sidebar-nav .lang-container a.lang-switch:hover {
     background-color: var(--orcid-green) !important;
     border-color: var(--orcid-green) !important;
-    color: #ffffff !important;
+    color: #ffffff !important; /* Jetzt wird es garantiert weiß */
 }
 
 /* LIZENZ / LEGAL */
@@ -170,7 +181,6 @@ nav.sidebar-nav a:hover {
 
 .main-content a:hover {
     color: var(--header-text) !important;
-    background: var(--hover-bg);
 }
 
 /* MOBILE FOOTER & RESPONSIVE */
