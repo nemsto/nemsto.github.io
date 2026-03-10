@@ -96,10 +96,10 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
 summary { 
     list-style: none; 
     cursor: pointer; 
-    display: block; /* Fix für Chrome/Safari */
+    display: block;
 }
-summary::-webkit-details-marker { display: none; } /* Chrome/Safari */
-summary::marker { content: ""; } /* Firefox */
+summary::-webkit-details-marker { display: none; }
+summary::marker { content: ""; }
 
 .cv-content details, .pub-card { 
     border: 1px solid var(--border-color); 
@@ -109,7 +109,6 @@ summary::marker { content: ""; } /* Firefox */
     background-color: transparent;
 }
 
-/* Verhalten für grüne Boxen (Standard) */
 .cv-content details[open]:not(.featured-degree) { 
     background-color: rgba(166, 206, 57, 0.03); 
     border-color: var(--orcid-green); 
@@ -143,8 +142,14 @@ details.featured-degree[open] {
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 25px; }
 .skill-category { font-size: 0.9em; padding: 15px; background-color: rgba(0,0,0,0.02); border-radius: 6px; border: 1px solid var(--border-color); }
 
+/* PUBLIKATIONEN SPEZIFISCH */
+.pub-links { display: flex; gap: 15px; flex-wrap: wrap; margin: 15px 0; font-size: 0.9em; }
+.pub-license { display: flex; align-items: center; gap: 8px; margin-top: 20px; padding-top: 15px; border-top: 1px dashed var(--border-color); opacity: 0.8; font-size: 0.75em; }
+.pub-license img { height: 16px; width: auto; vertical-align: middle; }
+
 @media (prefers-color-scheme: dark) {
     .skill-category { background-color: rgba(255,255,255,0.03); }
+    .pub-license img { filter: invert(0.8); } /* Macht Logos im Dark Mode besser sichtbar */
 }
 
 /* 8. RESPONSIVE */
