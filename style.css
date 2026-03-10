@@ -34,7 +34,7 @@ body {
     min-height: 100vh;
 }
 
-/* SEITENLEISTE */
+/* SEITENLEISTE (Desktop fixiert) */
 header.sidebar {
     width: var(--sidebar-width);
     height: 100vh;
@@ -47,7 +47,7 @@ header.sidebar {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    overflow-y: auto; /* Falls der Inhalt mal länger als der Schirm ist */
+    overflow-y: auto;
 }
 
 /* BLÖCKE IN DER SIDEBAR */
@@ -68,7 +68,7 @@ h1 {
     color: var(--secondary-text);
 }
 
-/* KONTAKT (Direkt unter dem Namen) */
+/* KONTAKT */
 .sidebar-contact {
     font-size: 0.8em;
     margin-bottom: 30px;
@@ -83,7 +83,7 @@ h1 {
 
 .orcid-icon { width: 14px; margin-right: 8px; }
 
-/* NAVIGATION (Unter dem Kontakt) */
+/* NAVIGATION */
 nav.sidebar-nav {
     margin-bottom: 40px;
     display: flex;
@@ -116,20 +116,23 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
     text-decoration: none !important;
 }
 
-/* LIZENZ / LEGAL (Ganz unten im Stapel) */
+/* LIZENZ / LEGAL (Desktop-Ansicht) */
 .legal-info {
     font-size: 0.65em;
     color: var(--light-text);
     border-top: 1px solid var(--border-color);
     padding-top: 20px;
+    opacity: 0.8;
 }
 
 .legal-info img {
     filter: grayscale(1);
+    vertical-align: middle;
 }
 
-@media (prefers-color-scheme: dark) {
-    .legal-info img { filter: grayscale(1) invert(1); }
+/* MOBILE FOOTER (Standardmäßig aus) */
+.mobile-footer {
+    display: none;
 }
 
 /* HAUPTINHALT */
@@ -141,9 +144,15 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
     box-sizing: border-box;
 }
 
-/* RESPONSIVE */
+/* DARK MODE ICONS */
+@media (prefers-color-scheme: dark) {
+    .legal-info img, .mobile-footer img { filter: grayscale(1) invert(1); }
+}
+
+/* RESPONSIVE (Handy) */
 @media (max-width: 900px) {
     body { display: block; }
+
     header.sidebar {
         width: 100%;
         height: auto;
@@ -152,5 +161,24 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
         border-right: none;
         border-bottom: 1px solid var(--border-color);
     }
-    .main-content { margin-left: 0; padding: 40px 20px; }
+
+    /* Verstecke die Lizenz oben in der Sidebar auf dem Handy */
+    header.sidebar .legal-info {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 40px 20px;
+    }
+
+    /* Zeige den Footer am Ende des Inhalts auf dem Handy */
+    .mobile-footer {
+        display: block;
+        margin-top: 60px;
+        padding: 20px 0 40px 0;
+        border-top: 1px solid var(--border-color);
+        font-size: 0.65em;
+        color: var(--light-text);
+    }
 }
