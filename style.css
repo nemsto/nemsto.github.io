@@ -34,7 +34,7 @@ body {
     min-height: 100vh;
 }
 
-/* SEITENLEISTE (Desktop fixiert) */
+/* SEITENLEISTE */
 header.sidebar {
     width: var(--sidebar-width);
     height: 100vh;
@@ -52,7 +52,7 @@ header.sidebar {
 
 /* BLÖCKE IN DER SIDEBAR */
 .sidebar-top {
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 h1 { 
@@ -85,7 +85,7 @@ h1 {
 
 /* NAVIGATION */
 nav.sidebar-nav {
-    margin-bottom: 40px;
+    margin-bottom: 35px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -96,6 +96,7 @@ nav.sidebar-nav a {
     color: var(--header-text) !important; 
     font-weight: 600; 
     font-size: 0.95em;
+    transition: color 0.2s;
 }
 
 nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
@@ -104,19 +105,27 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
 .lang-container {
     display: flex;
     gap: 6px;
-    margin-top: 5px;
+    margin-top: 15px; /* Abstand zur Nav darüber */
 }
 
 .lang-switch {
     font-size: 0.75em;
-    padding: 2px 6px;
+    padding: 2px 8px;
     border: 1px solid var(--border-color) !important; 
     border-radius: 3px;
     color: var(--light-text) !important;
     text-decoration: none !important;
+    transition: all 0.2s ease;
 }
 
-/* LIZENZ / LEGAL (Desktop-Ansicht) */
+/* FIX: Sichtbarkeit beim Drüberfahren */
+.lang-switch:hover {
+    background-color: var(--orcid-green) !important;
+    border-color: var(--orcid-green) !important;
+    color: #ffffff !important; /* Weißer Text auf grünem Grund */
+}
+
+/* LIZENZ / LEGAL */
 .legal-info {
     font-size: 0.65em;
     color: var(--light-text);
@@ -126,11 +135,18 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
 }
 
 .legal-info img {
+    height: 12px;
     filter: grayscale(1);
     vertical-align: middle;
 }
 
-/* MOBILE FOOTER (Standardmäßig aus) */
+.credit {
+    margin-top: 5px;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/* MOBILE FOOTER */
 .mobile-footer {
     display: none;
 }
@@ -147,6 +163,7 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
 /* DARK MODE ICONS */
 @media (prefers-color-scheme: dark) {
     .legal-info img, .mobile-footer img { filter: grayscale(1) invert(1); }
+    .lang-switch { border-color: #444 !important; }
 }
 
 /* RESPONSIVE (Handy) */
@@ -162,7 +179,6 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
         border-bottom: 1px solid var(--border-color);
     }
 
-    /* Verstecke die Lizenz oben in der Sidebar auf dem Handy */
     header.sidebar .legal-info {
         display: none;
     }
@@ -172,7 +188,6 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
         padding: 40px 20px;
     }
 
-    /* Zeige den Footer am Ende des Inhalts auf dem Handy */
     .mobile-footer {
         display: block;
         margin-top: 60px;
@@ -180,5 +195,11 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
         border-top: 1px solid var(--border-color);
         font-size: 0.65em;
         color: var(--light-text);
+    }
+    
+    .mobile-footer img {
+        height: 12px;
+        filter: grayscale(1);
+        vertical-align: middle;
     }
 }
