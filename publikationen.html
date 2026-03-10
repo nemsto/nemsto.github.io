@@ -11,35 +11,52 @@
     
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="sidebar-layout">
 
-    <header>
-        <h1>Nemanja Stojanović, B. A. LIS <span style="font-size: 0.5em; font-weight: 300; color: var(--light-text);">(er/ihm)</span></h1>
-         <p style="margin-top: 5px;">Bibliothekar & Informationsarchitekt • Freie Universität Berlin</p>
-        <div class="contact-container">
+    <header class="sidebar">
+    <div class="sidebar-top">
+        <h1>
+            Nemanja Stojanović<br>
+            <span class="title-pronouns">B. A. LIS • (er/ihm)</span>
+        </h1>
+        <p class="subtitle">
+            Bibliothekar & Informationsarchitekt<br>
+            Freie Universität Berlin
+        </p>
+</div>
+
+        <div class="sidebar-contact">
             <div class="contact-item">
                 <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID" class="orcid-icon">
                 <a href="https://orcid.org/0009-0003-0570-0823" target="_blank">0009-0003-0570-0823</a>
             </div>
-            
-            <span class="separator">•</span>
-
-            <div class="contact-item">
+            <div class="contact-item email-box">
                 nemanja.stojanovic (at) student.hu-berlin.de
             </div>
         </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html">1. Über mich</a>
+            <a href="erfahrungen.html">2. Erfahrungen</a>
+            <a href="publikationen.html">3. Publikationen</a>
+            
+            <div class="lang-container">
+                <a href="en.html" class="lang-switch">English</a>
+                <a href="sh.html" class="lang-switch">Srpski</a>
+            </div>
+        </nav>
+
+<div class="legal-info">
+    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 5px;">
+        <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 12px;">
+        <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 12px;">
+        <span>2026 // Nemanja Stojanović</span>
     </div>
-<nav style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-    <div>
-        <a href="index.html">Über mich</a>
-        <a href="erfahrungen.html">Erfahrungen</a>
-        <a href="publikationen.html">Publikationen</a>
+    <div style="font-size: 0.9em; opacity: 0.9;">
+        Sämtliche Inhalte sind lizenziert unter <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" style="text-decoration: underline; font-weight: bold;">CC0 1.0</a>.
     </div>
-    <div style="display: flex; gap: 10px;">
-    <a href="publications.html" class="lang-switch">Switch to English</a>
-    <a href="publikacije.html" class="lang-switch">Prebaci na srpski</a>
-    </div>
-</nav>
+</div>
+    </header>
         
     </header>
         <h2 id="projekte">Publikationen</h2>
@@ -67,24 +84,17 @@
             </span>
         </div>
     </main>
-<footer class="footer">
-        <div style="margin-bottom: 15px;">
-            2026 // Nemanja Stojanović
-        </div>
-        
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.6;">
-            <div style="display: flex; align-items: center; gap: 5px;">
-                <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 18px;">
-                <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 18px;">
+ <div class="mobile-footer">
+            <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 8px;">
+                <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 12px;">
+                <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 12px;">
+                <span style="margin-left: 4px;">2026 // Nemanja Stojanović</span>
             </div>
-            <div style="font-size: 0.9em;">
-                Code & Inhalte lizenziert unter <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" style="text-decoration: none; color: inherit; font-weight: bold;">CC0 1.0</a>
-            </div>
-            <div style="font-size: 0.85em; margin-top: 5px; font-style: italic;">
-                Erstellt mit Unterstützung von Google Gemini
+            <div>
+                Sämtliche Inhalte sind lizenziert unter <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" style="color: inherit; font-weight: bold;">CC0 1.0</a>
             </div>
         </div>
-    </footer>
+    </main>
 
 </body>
 </html>
