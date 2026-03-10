@@ -110,6 +110,7 @@ nav.sidebar-nav .lang-container a.lang-switch:hover {
     transition: all 0.3s ease;
 }
 
+/* Hover-Effekt für about-cards (bereits vorhanden) */
 .about-card:hover {
     border-color: var(--orcid-green);
     transform: translateY(-2px);
@@ -151,7 +152,7 @@ nav.sidebar-nav .lang-container a.lang-switch:hover {
 
 .cv-date { font-size: 0.85em; font-weight: 700; color: var(--orcid-green); margin-bottom: 8px; display: block; text-transform: uppercase; }
 
-/* 5. DETAILS & SUMMARY (DREIECK-FIX) */
+/* 5. DETAILS & SUMMARY (DREIECK-FIX + INTERAKTIVITÄT) */
 summary { 
     list-style: none; 
     cursor: pointer; 
@@ -164,8 +165,15 @@ summary::marker { content: ""; }
     border: 1px solid var(--border-color); 
     border-radius: 6px; 
     padding: 15px; 
-    transition: all 0.3s ease; 
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
     background-color: transparent;
+}
+
+/* NEU: Hover-Effekt für die Felder in Erfahrungen & Publikationen */
+.cv-content details:hover, .pub-card:hover {
+    border-color: var(--orcid-green);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
 
 .cv-content details[open]:not(.featured-degree) { 
@@ -195,7 +203,16 @@ details.featured-degree[open] {
 /* TEXT-ELEMENTE IN DEN KARTEN */
 .summary-header strong { font-size: 1.05em; display: block; color: var(--header-text); }
 .institution { display: block; font-size: 0.9em; color: var(--secondary-text); margin: 4px 0; }
-.details-toggle { font-size: 0.75em; color: var(--light-text); text-decoration: underline; }
+
+/* NEU: Optimiertes Styling für den Toggle-Link */
+.details-toggle { 
+    font-size: 0.75em; 
+    color: var(--orcid-green); 
+    text-decoration: underline; 
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 8px;
+}
 
 /* 7. FÄHIGKEITEN & TAG CLOUD */
 .skills-tag-cloud {
