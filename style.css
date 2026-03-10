@@ -53,17 +53,17 @@ header.sidebar {
 .sidebar-top { margin-bottom: 25px; }
 
 h1 { 
-    font-size: 1.35em; /* Name etwas prominenter */
+    font-size: 1.35em; 
     margin: 0; 
     color: var(--header-text); 
     line-height: 1.2;
     font-weight: 700;
 }
 
-/* NEU: Für B. A. LIS • (er/ihm) */
+/* Für B. A. LIS • (er/ihm) */
 .title-pronouns {
     display: block;
-    font-size: 0.75em; /* Ähnlich groß wie der Name davor */
+    font-size: 0.75em; 
     font-weight: 400;
     color: var(--secondary-text);
     margin-top: 4px;
@@ -138,7 +138,6 @@ nav.sidebar-nav a:hover {
     transition: all 0.2s ease;
 }
 
-/* DER FIX: Spezifischer Selektor, um die Farbe auf Weiß zu zwingen */
 header.sidebar nav.sidebar-nav .lang-container a.lang-switch:hover {
     background-color: var(--orcid-green) !important;
     border-color: var(--orcid-green) !important;
