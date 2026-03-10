@@ -6,7 +6,7 @@
     --light-text: #888;
     --border-color: #eee;
     --orcid-green: #A6CE39;
-    --link-color: #7a9a23; 
+    --link-color: #A6CE39;
     --sidebar-width: 280px;
 }
 
@@ -47,13 +47,10 @@ header.sidebar {
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
-    overflow-y: auto;
 }
 
-/* BLÖCKE IN DER SIDEBAR */
-.sidebar-top {
-    margin-bottom: 25px;
-}
+/* TYPOGRAFIE & TITEL */
+.sidebar-top { margin-bottom: 25px; }
 
 h1 { 
     font-size: 1.3em;
@@ -81,6 +78,15 @@ h1 {
     color: var(--secondary-text);
 }
 
+.contact-item a {
+    color: var(--secondary-text) !important;
+    text-decoration: none;
+}
+
+.contact-item a:hover {
+    color: var(--orcid-green) !important;
+}
+
 .orcid-icon { width: 14px; margin-right: 8px; }
 
 /* NAVIGATION */
@@ -99,13 +105,15 @@ nav.sidebar-nav a {
     transition: color 0.2s;
 }
 
-nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
+nav.sidebar-nav a:hover { 
+    color: var(--orcid-green) !important; 
+}
 
 /* SPRACH-SWITCHER */
 .lang-container {
     display: flex;
     gap: 6px;
-    margin-top: 15px; /* Abstand zur Nav darüber */
+    margin-top: 15px;
 }
 
 .lang-switch {
@@ -115,14 +123,15 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
     border-radius: 3px;
     color: var(--light-text) !important;
     text-decoration: none !important;
+    background-color: transparent;
     transition: all 0.2s ease;
 }
 
-/* FIX: Sichtbarkeit beim Drüberfahren */
+/* DER FIX FÜR DIE WEISSE SCHRIFT */
 .lang-switch:hover {
     background-color: var(--orcid-green) !important;
     border-color: var(--orcid-green) !important;
-    color: #ffffff !important; /* Weißer Text auf grünem Grund */
+    color: #ffffff !important;
 }
 
 /* LIZENZ / LEGAL */
@@ -131,7 +140,12 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
     color: var(--light-text);
     border-top: 1px solid var(--border-color);
     padding-top: 20px;
-    opacity: 0.8;
+}
+
+.legal-info a {
+    color: var(--light-text) !important;
+    font-weight: bold;
+    text-decoration: none;
 }
 
 .legal-info img {
@@ -140,18 +154,7 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
     vertical-align: middle;
 }
 
-.credit {
-    margin-top: 5px;
-    font-style: italic;
-    opacity: 0.7;
-}
-
-/* MOBILE FOOTER */
-.mobile-footer {
-    display: none;
-}
-
-/* HAUPTINHALT */
+/* HAUPTINHALT & ALLGEMEINE LINKS */
 .main-content {
     margin-left: var(--sidebar-width);
     padding: 60px 80px;
@@ -160,16 +163,25 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
     box-sizing: border-box;
 }
 
-/* DARK MODE ICONS */
-@media (prefers-color-scheme: dark) {
-    .legal-info img, .mobile-footer img { filter: grayscale(1) invert(1); }
-    .lang-switch { border-color: #444 !important; }
+.main-content a {
+    color: var(--orcid-green) !important;
+    text-decoration: underline;
 }
 
-/* RESPONSIVE (Handy) */
+.main-content a:hover {
+    color: var(--header-text) !important;
+    background: var(--hover-bg);
+}
+
+/* MOBILE FOOTER & RESPONSIVE */
+.mobile-footer { display: none; }
+
+@media (prefers-color-scheme: dark) {
+    .legal-info img, .mobile-footer img { filter: grayscale(1) invert(1); }
+}
+
 @media (max-width: 900px) {
     body { display: block; }
-
     header.sidebar {
         width: 100%;
         height: auto;
@@ -178,16 +190,8 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
         border-right: none;
         border-bottom: 1px solid var(--border-color);
     }
-
-    header.sidebar .legal-info {
-        display: none;
-    }
-
-    .main-content {
-        margin-left: 0;
-        padding: 40px 20px;
-    }
-
+    header.sidebar .legal-info { display: none; }
+    .main-content { margin-left: 0; padding: 40px 20px; }
     .mobile-footer {
         display: block;
         margin-top: 60px;
@@ -196,10 +200,5 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
         font-size: 0.65em;
         color: var(--light-text);
     }
-    
-    .mobile-footer img {
-        height: 12px;
-        filter: grayscale(1);
-        vertical-align: middle;
-    }
+    .mobile-footer a { color: var(--light-text) !important; font-weight: bold; }
 }
