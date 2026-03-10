@@ -73,7 +73,6 @@ nav.sidebar-nav a:hover { color: var(--orcid-green) !important; }
     border-radius: 3px; color: var(--light-text) !important; text-decoration: none !important;
 }
 
-/* KORREKTUR: Spezifischer Selektor für den Hover-Zustand */
 nav.sidebar-nav .lang-container a.lang-switch:hover { 
     background-color: var(--orcid-green) !important; 
     border-color: var(--orcid-green) !important; 
@@ -145,9 +144,44 @@ details.featured-degree[open] {
 .institution { display: block; font-size: 0.9em; color: var(--secondary-text); margin: 4px 0; }
 .details-toggle { font-size: 0.75em; color: var(--light-text); text-decoration: underline; }
 
-/* 7. FÄHIGKEITEN & PUBLIKATIONEN */
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 25px; }
-.skill-category { font-size: 0.9em; padding: 15px; background-color: rgba(0,0,0,0.02); border-radius: 6px; border: 1px solid var(--border-color); }
+/* 7. FÄHIGKEITEN & TAG CLOUD */
+.skills-tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 5px 14px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.85em;
+    color: var(--secondary-text);
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.tag:hover {
+    border-color: var(--orcid-green);
+    color: var(--orcid-green);
+    transform: translateY(-2px);
+}
+
+.tag-featured {
+    font-size: 1.05em;
+    font-weight: 700;
+    color: var(--header-text);
+    border-color: var(--orcid-green);
+    background-color: rgba(166, 206, 57, 0.05);
+}
+
+.tag-medium {
+    font-size: 0.95em;
+    font-weight: 600;
+}
 
 /* PUBLIKATIONEN SPEZIFISCH */
 .pub-links { display: flex; gap: 15px; flex-wrap: wrap; margin: 15px 0; font-size: 0.9em; }
@@ -187,20 +221,17 @@ details.pub-abstract[open] summary::before {
 }
 
 @media (prefers-color-scheme: dark) {
-    .skill-category { background-color: rgba(255,255,255,0.03); }
+    .tag-featured { background-color: rgba(166, 206, 57, 0.15); }
     .pub-license img { filter: invert(0.8); }
 }
 
 /* 8. RESPONSIVE & FOOTER-LOGIK */
-
-/* Desktop: Mobilen Footer verstecken */
 .mobile-footer { 
     display: none; 
 }
 
 @media (max-width: 900px) {
     body { display: block; }
-    
     header.sidebar { 
         width: 100%; 
         height: auto; 
@@ -209,21 +240,9 @@ details.pub-abstract[open] summary::before {
         border-right: none; 
         border-bottom: 1px solid var(--border-color); 
     }
-
-    .main-content { 
-        margin-left: 0; 
-        padding: 40px 20px; 
-    }
-
-    .timeline-container::before, .cv-item::before { 
-        display: none; 
-    }
-
-    .timeline-container { 
-        padding-left: 0; 
-    }
-
-    /* Nur Mobil anzeigen */
+    .main-content { margin-left: 0; padding: 40px 20px; }
+    .timeline-container::before, .cv-item::before { display: none; }
+    .timeline-container { padding-left: 0; }
     .mobile-footer { 
         display: block; 
         margin-top: 60px; 
