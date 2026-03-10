@@ -1,3 +1,9 @@
+Hier ist der angepasste Code. Um den "Think Stats"-Look mit der Seitenleiste (Sidebar) zu erreichen, habe ich die Struktur so umgebaut, dass der Header zur seitlichen Navigation wird und der Rest in einen Hauptbereich (main-content) fließt.
+
+Damit das funktioniert, musst du auch die CSS-Anpassungen am Ende in deine style.css übernehmen.
+Der angepasste HTML-Code:
+HTML
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -11,64 +17,63 @@
     
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="sidebar-layout">
 
-    <header>
-        <h1>Nemanja Stojanović, B. A. LIS <span style="font-size: 0.5em; font-weight: 300; color: var(--light-text);">(er/ihm)</span></h1>
-         <p style="margin-top: 5px;">Bibliothekar & Informationsarchitekt • Freie Universität Berlin</p>
-        <div class="contact-container">
+    <header class="sidebar">
+        <div class="sidebar-top">
+            <h1>Nemanja Stojanović, B. A. LIS <br><span style="font-size: 0.5em; font-weight: 300; color: var(--light-text);">(er/ihm)</span></h1>
+            <p class="subtitle">Bibliothekar & Informationsarchitekt • Freie Universität Berlin</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="index.html">Über mich</a>
+            <a href="erfahrungen.html">Erfahrungen</a>
+            <a href="publikationen.html">Publikationen</a>
+            
+            <hr class="sidebar-divider">
+            
+            <a href="en.html" class="lang-switch">🇺🇸 Switch to English</a>
+            <a href="sh.html" class="lang-switch">🇷🇸 Prebaci na srpski</a>
+        </nav>
+
+        <div class="sidebar-contact">
             <div class="contact-item">
                 <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID" class="orcid-icon">
                 <a href="https://orcid.org/0009-0003-0570-0823" target="_blank">0009-0003-0570-0823</a>
             </div>
-            
-            <span class="separator">•</span>
-
-            <div class="contact-item">
+            <div class="contact-item email-box">
                 nemanja.stojanovic (at) student.hu-berlin.de
             </div>
         </div>
-    </div>
-<nav style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-    <div>
-        <a href="index.html">Über mich</a>
-        <a href="erfahrungen.html">Erfahrungen</a>
-        <a href="publikationen.html">Publikationen</a>
-    </div>
-    <div style="display: flex; gap: 10px;">
-    <a href="en.html" class="lang-switch">Switch to English</a>
-    <a href="sh.html" class="lang-switch">Prebaci na srpski</a>
-    </div>
-</nav>
-        
     </header>
 
-    <main>
+    <main class="main-content">
         <section id="about">
+            <div style="font-weight: bold; margin-bottom: 10px; font-size: 1.2em;">Hallo Welt!</div>
             <p>
-               <div style="font-weight: bold; margin-bottom: 10px;">Hallo Welt!</div>
-            <p>
-              Ich bin Masterstudent am <a href="https://www.ibi.hu-berlin.de/de" target="_blank">Institut für Bibliotheks- und Informationswissenschaft</a> der Humboldt-Universität zu Berlin. Ich interessiere mich unter anderem für die Themen der <em>Provenienzforschung in Bibliotheken</em>, Informationsethik, Information Retrieval und KI.
-</p>
+                Ich bin Masterstudent am <a href="https://www.ibi.hu-berlin.de/de" target="_blank">Institut für Bibliotheks- und Informationswissenschaft</a> der Humboldt-Universität zu Berlin. Ich interessiere mich unter anderem für die Themen der <em>Provenienzforschung in Bibliotheken</em>, Informationsethik, Information Retrieval und KI.
+            </p>
         </section>
-<footer class="footer">
-        <div style="margin-bottom: 15px;">
-            2026 // Nemanja Stojanović
-        </div>
-        
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.6;">
-            <div style="display: flex; align-items: center; gap: 5px;">
-                <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 18px;">
-                <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 18px;">
+
+        <footer class="footer">
+            <div style="margin-bottom: 15px;">
+                2026 // Nemanja Stojanović
             </div>
-            <div style="font-size: 0.9em;">
-                Code & Inhalte lizenziert unter <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" style="text-decoration: none; color: inherit; font-weight: bold;">CC0 1.0</a>
+            
+            <div class="cc-box">
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 18px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 18px;">
+                </div>
+                <div style="font-size: 0.9em;">
+                    Code & Inhalte lizenziert unter <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" style="text-decoration: none; color: inherit; font-weight: bold;">CC0 1.0</a>
+                </div>
+                <div style="font-size: 0.85em; margin-top: 5px; font-style: italic;">
+                    Erstellt mit Unterstützung von Google Gemini
+                </div>
             </div>
-            <div style="font-size: 0.85em; margin-top: 5px; font-style: italic;">
-                Erstellt mit Unterstützung von Google Gemini
-            </div>
-        </div>
-    </footer>
+        </footer>
+    </main>
 
 </body>
 </html>
