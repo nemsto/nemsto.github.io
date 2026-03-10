@@ -71,7 +71,7 @@
                             <div class="summary-header">
                                 <strong>Bibliothekarische Hilfskraft</strong>
                                 <span class="institution">Freie Universität Berlin, Universitätsbibliothek</span>
-                                <span class="details-toggle">Aufgaben anzeigen</span>
+                                <span class="details-toggle">Aufgaben zuklappen</span>
                             </div>
                         </summary>
                         <div class="work-details-content">
@@ -177,6 +177,25 @@
         </footer>
 
     </main>
+
+    <script>
+        document.querySelectorAll('details').forEach((el) => {
+            const toggleSpan = el.querySelector('.details-toggle');
+            
+            // Wir speichern den initialen Text
+            const originalText = toggleSpan.innerText;
+
+            el.addEventListener('toggle', () => {
+                if (el.open) {
+                    // Ersetzt "anzeigen" durch "zuklappen"
+                    toggleSpan.innerText = originalText.replace("anzeigen", "zuklappen");
+                } else {
+                    // Zurück zum Original
+                    toggleSpan.innerText = originalText;
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>
