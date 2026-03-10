@@ -154,17 +154,82 @@ details.featured-degree[open] {
 .pub-license { display: flex; align-items: center; gap: 8px; margin-top: 20px; padding-top: 15px; border-top: 1px dashed var(--border-color); opacity: 0.8; font-size: 0.75em; }
 .pub-license img { height: 16px; width: auto; vertical-align: middle; }
 
+/* ABSTRACT-TOGGLE OPTIK */
+.pub-abstract summary {
+    font-size: 0.8em;
+    color: var(--orcid-green);
+    text-decoration: underline;
+    margin-bottom: 0;
+    transition: all 0.2s;
+}
+
+.pub-abstract summary::before {
+    content: "▼ ";
+    font-size: 0.7em;
+    text-decoration: none;
+    display: inline-block;
+}
+
+details.pub-abstract[open] summary {
+    color: var(--light-text);
+    margin-bottom: 15px;
+}
+
+details.pub-abstract[open] summary::before {
+    content: "▲ ";
+}
+
+.abstract-text {
+    font-size: 0.9em;
+    line-height: 1.5;
+    color: var(--secondary-text);
+    padding: 5px 0;
+}
+
 @media (prefers-color-scheme: dark) {
     .skill-category { background-color: rgba(255,255,255,0.03); }
     .pub-license img { filter: invert(0.8); }
 }
 
-/* 8. RESPONSIVE */
+/* 8. RESPONSIVE & FOOTER-LOGIK */
+
+/* Desktop: Mobilen Footer verstecken */
+.mobile-footer { 
+    display: none; 
+}
+
 @media (max-width: 900px) {
     body { display: block; }
-    header.sidebar { width: 100%; height: auto; position: relative; padding: 30px 20px; border-right: none; border-bottom: 1px solid var(--border-color); }
-    .main-content { margin-left: 0; padding: 40px 20px; }
-    .timeline-container::before, .cv-item::before { display: none; }
-    .timeline-container { padding-left: 0; }
-    .mobile-footer { display: block; margin-top: 60px; padding: 20px 0 40px; border-top: 1px solid var(--border-color); font-size: 0.65em; color: var(--light-text); }
+    
+    header.sidebar { 
+        width: 100%; 
+        height: auto; 
+        position: relative; 
+        padding: 30px 20px; 
+        border-right: none; 
+        border-bottom: 1px solid var(--border-color); 
+    }
+
+    .main-content { 
+        margin-left: 0; 
+        padding: 40px 20px; 
+    }
+
+    .timeline-container::before, .cv-item::before { 
+        display: none; 
+    }
+
+    .timeline-container { 
+        padding-left: 0; 
+    }
+
+    /* Nur Mobil anzeigen */
+    .mobile-footer { 
+        display: block; 
+        margin-top: 60px; 
+        padding: 20px 0 40px; 
+        border-top: 1px solid var(--border-color); 
+        font-size: 0.65em; 
+        color: var(--light-text); 
+    }
 }
