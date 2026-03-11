@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nemanja Stojanović</title>
+    <title>Nemanja Stojanović | Iskustvo</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,145 +11,228 @@
     
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="sidebar-layout">
 
-    <header>
-        <h1>Nemanja Stojanović, B. A. LIS <span style="font-size: 0.5em; font-weight: 300; color: var(--light-text);">(on/njegov)</span></h1>
-         <p style="margin-top: 5px;">Bibliotekar i informacioni arhitekta • Freie Universität Berlin</p>
-        <div class="contact-container">
+    <header class="sidebar">
+        <div class="sidebar-top">
+            <h1>
+                Nemanja Stojanović<br>
+                <span class="title-pronouns">Bachelor of Arts • (on/njega)</span>
+            </h1>
+            <p class="subtitle">
+                Bibliotekar i arhitekta informacija<br>
+                Freie Universität Berlin
+            </p>
+        </div>
+
+        <div class="sidebar-contact">
             <div class="contact-item">
                 <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID" class="orcid-icon">
                 <a href="https://orcid.org/0009-0003-0570-0823" target="_blank">0009-0003-0570-0823</a>
             </div>
-            
-            <span class="separator">•</span>
-
-            <div class="contact-item">
+            <div class="contact-item email-box">
                 nemanja.stojanovic (at) student.hu-berlin.de
             </div>
         </div>
 
-        <nav style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-            <div>
-                <a href="sh.html">O meni</a>
-                <a href="iskustvo.html">Iskustvo</a>
-                <a href="publikacije.html">Publikacije</a>
-            </div>
-            <div style="display: flex; gap: 10px;">
-                <a href="erfahrungen.html" class="lang-switch">Auf Deutsch wechseln</a>
-                <a href="experience.html" class="lang-switch">Switch to English</a>
+        <nav class="sidebar-nav">
+            <a href="sh.html">1. O meni</a>
+            <a href="iskustvo.html">2. Iskustvo</a>
+            <a href="publikacije.html">3. Publikacije</a>
+            
+            <div class="lang-container">
+                <a href="erfahrungen.html" class="lang-switch">Deutsch</a>
+                <a href="experience.html" class="lang-switch">English</a>
             </div>
         </nav>
-        
+
+
+        <div class="legal-info">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                <div style="display: flex; gap: 4px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 12px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 12px;">
+                </div>
+                <div style="font-size: 0.95em; opacity: 0.9; font-weight: bold;">
+                    Kod je napisan sa &hearts;.
+                </div>
+            </div>
+
+            <div style="font-size: 0.95em; opacity: 0.8; margin-bottom: 8px; line-height: 1.3;">
+                Osim ako nije drugačije naznačeno, sav sadržaj je licenciran pod 
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.sr" target="_blank" style="text-decoration: underline; font-weight: bold;">CC0 1.0</a>.
+            </div>
+
+            <div style="font-size: 1em; opacity: 0.9;">
+                <span>2026 // Nemanja Stojanović</span>
+            </div>
+        </div>
     </header>
 
-    <main>
+    <main class="main-content">
+        <h2 id="cv">Profesionalni put u bibliotekarstvu</h2>
 
-    <h2 id="cv">Bibliotečka karijera</h2>
+        <div class="timeline-container">
 
-        <div class="content-box">
             <div class="cv-item">
-                <div class="cv-date">01.10.2021. &ndash; 23.09.2025.</div>
+                <span class="cv-date">Od 01.04.2026.</span>
                 <div class="cv-content">
-                    <details>
+                    <details class="featured-degree">
                         <summary>
                             <div class="summary-header">
-                                <strong>B. A. Bibliotekarstvo i nauka o informacijama</strong>
-                                <span class="institution">Humboldt-Universität zu Berlin (prosečna ocena: 2,2)</span>
-                                <span class="details-toggle">Težišta studija</span>
-                            </div>
-                        </summary>
-                        <div class="work-details-content">
-                            <ul>
-                                <li><strong>Centralne teme:</strong> Informaciono-komunikaciona tehnologija, produkcija i menadžment informacija, obrada i organizacija informacija i Human Information Behavior.</li>
-                                <li><strong>Specijalizacija:</strong> Interakcija čoveka i računara (HCI), osnovne ekonomske kompetencije u sektoru informacija i odnosi s javnošću u bibliotekama.</li>
-                                <li><strong>Drugi smer:</strong> Istorija (prosečna ocena 2,4).</li>
-                                <li><strong>Fokus:</strong> Moderna i savremena istorija (Novembarski pogromi 1938. u kontekstu jevrejskih biblioteka i knjižnih fondova & protestni pokreti od 1968.), stara istorija (Ciceron i Livije), srednjovekovna istorija (biologija i rod u srednjem veku).</li>
-                            </ul>
+                                <strong>
+                                    M. A. Information Science
+                                    <span class="highlight-star">★</span>
+                                </strong>
+                                <span class="institution">Humboldt-Universität zu Berlin</span>
                         </div>
                     </details>
                 </div>
             </div>
-        </div>
-
-        <div class="content-box">
+        
             <div class="cv-item">
-                <div class="cv-date">01.03.2024. &ndash; 31.12.2024.</div>
-                <div class="cv-content">
-                    <details>
-                        <summary>
-                            <div class="summary-header">
-                                <strong>Studentski asistent</strong>
-                                <span class="institution">Deutsches Institut für Menschenrechte [Nemački institut za ljudska prava], biblioteka instituta</span>
-                                <span class="details-toggle">Glavne aktivnosti</span>
-                            </div>
-                        </summary>
-                        <div class="work-details-content">
-                            <ul>
-                                <li>Obrada: Katalogizacija članaka i monografija (RDA) u PICA sistemu (K10plus).</li>
-                                <li>Web-redakcija: Održavanje servisa sadržaja časopisa putem CMS TYPO3.</li>
-                                <li>Rad sa korisnicima: Upravljanje međubibliotečkom pozajmicom, interna pozajmica, nadzor i informacije.</li>
-                                <li>Upravljanje fondom: Zbirke slobodnih listova i opšti poslovi u magacinu.</li>
-                            </ul>
-                        </div>
-                    </details>
-                </div>
-            </div>
-        </div>
-
-        <div class="content-box active">
-            <div class="cv-item">
-                <div class="cv-date">Od 09.09.2024.</div>
+                <span class="cv-date">Od 09.09.2024.</span>
                 <div class="cv-content">
                     <details>
                         <summary>
                             <div class="summary-header">
                                 <strong>Pomoćni bibliotekar</strong>
                                 <span class="institution">Freie Universität Berlin, Univerzitetska biblioteka</span>
-                                <span class="details-toggle">Glavne aktivnosti</span>
+                                <span class="details-toggle">prikaži zaduženja</span>
                             </div>
                         </summary>
                         <div class="work-details-content">
                             <ul>
-                                <li>Servis za korisnike: Pozajmica, povrat knjiga i upravljanje nalozima.</li>
-                                <li>Informativna služba: Stručno savetovanje o fondu i korišćenju biblioteke.</li>
-                                <li>Tehnička podrška: Pomoć pri korišćenju IT infrastrukture.</li>
-                                <li>Rad u magacinu: Priprema zaštićenih fondova i izuzimanje građe.</li>
+                                <li><strong>Korisnički servis:</strong> pozajmica, povraćaj i upravljanje nalozima (Alma).</li>
+                                <li><strong>Informaciona služba:</strong> savetovanje o fondu i korišćenju biblioteke (Primo, KOBV itd.).</li>
+                                <li><strong>Tehnička podrška:</strong> pomoć pri korišćenju IT infrastrukture (PC, VPN itd.).</li>
+                                <li><strong>Rad u magacinu:</strong> priprema i izdavanje zaštićenih fondova.</li>
+                                <li><strong>Izlučivanje:</strong> otpis duplikata (makulatura).</li>
                             </ul>
                         </div>
                     </details>
                 </div>
             </div>
+
+            <div class="cv-item">
+                <span class="cv-date">01.03.2024. – 31.12.2024.</span>
+                <div class="cv-content">
+                    <details>
+                        <summary>
+                            <div class="summary-header">
+                                <strong>Studentski saradnik</strong>
+                                <span class="institution">Nemački institut za ljudska prava, biblioteka instituta</span>
+                                <span class="details-toggle">prikaži zaduženja</span>
+                            </div>
+                        </summary>
+                        <div class="work-details-content">
+                            <ul>
+                                <li><strong>Obrada fonda:</strong> katalogizacija članaka i monografija (RDA) u PICA sistemu (K10plus).</li>
+                                <li><strong>Veb-redakcija:</strong> održavanje servisa sadržaja časopisa putem TYPO3 sistema.</li>
+                                <li><strong>Rad sa korisnicima:</strong> međubibliotečka pozajmica, interna pozajmica i pružanje informacija.</li>
+                                <li><strong>Upravljanje fondom:</strong> održavanje zbirki slobodnih listova i nadzor.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="cv-item">
+                <span class="cv-date">01.10.2021. – 23.09.2025.</span>
+                <div class="cv-content">
+                    <details class="featured-degree">
+                        <summary>
+                            <div class="summary-header">
+                                <strong>
+                                    B. A. Bibliotekarstvo i informaciona nauka 
+                                    <span class="highlight-star">★</span>
+                                </strong>
+                                <span class="institution">Humboldt-Universität zu Berlin (prosečna ocena: 2,2)</span>
+                                <span class="details-toggle">prikaži težišta studija</span>
+                            </div>
+                        </summary>
+                        <div class="work-details-content">
+                            <ul>
+                                <li><strong>Centralne teme:</strong> Informacione i komunikacione tehnologije, produkcija i menadžment informacija, obrada i organizacija informacija i Human Information Behavior.</li>
+                                <li><strong>Specijalizacija:</strong> Interakcija čoveka i računara (HCI), ekonomske kompetencije u informacionom sektoru i odnosi s javnošću u bibliotekama.</li>
+                                <li><strong>Drugi predmet:</strong> Istorijske nauke (prosečna ocena: 2,4).</li>
+                                <li><strong>Fokus:</strong> Istraživanje provenijencije nacističkog opljačkanog blaga u jevrejskim bibliotekama u okviru Novembarskih pogroma 1938.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div> 
+
+        <h2 id="skills" style="margin-top: 60px;">Veštine i interesovanja</h2>
+        
+        <div class="skills-tag-cloud">
+            <span class="tag tag-spezialisierung">Istraživanje provenijencije</span>
+            <span class="tag tag-sehrgut">RDA</span>
+            <span class="tag tag-ausgepraegt">Linux</span>
+            <span class="tag tag-ausgepraegt">Alma</span>
+            <span class="tag tag-sehrgut">PICA (WinIBW)</span>
+            <span class="tag tag-ausgepraegt">Zotero</span>
+            <span class="tag tag-interesse">Pronažaženje informacija (IR)</span>
+            <span class="tag tag-interesse">Informaciona etika</span>
+            <span class="tag tag-sehrgut">K10plus</span>
+            <span class="tag tag-ausgepraegt">TYPO3</span>
+            <span class="tag tag-sehrgut">MARC21</span>
+            <span class="tag tag-ausgepraegt">Engleski (B2/C1)</span>
+            <span class="tag tag-interesse">Python</span>
+            <span class="tag tag-ausgepraegt">MS Office</span>
+            <span class="tag tag-ausgepraegt">LibreOffice</span>
+            <span class="tag tag-sehrgut">HTML-Markup</span>
+            <span class="tag tag-interesse">TeX</span>
+            <span class="tag tag-sehrgut">Nemački i srpskohrvatski (2L1)</span>
         </div>
 
-        <h2 id="skills">Veštine</h2>
-        <div class="skills-grid">
-            <div class="skill-category"><strong>Obrada i standardi:</strong> RDA, PICA, MARC21, K10plus.</div>
-            <div class="skill-category"><strong>Softver, sistemi i CMS:</strong> Alma, Zotero, LibreOffice, iWork, MS Office, TYPO3.</div>
-            <div class="skill-category"><strong>Jezici:</strong> nemački i srpski (maternji), engleski.</div>
-            <div class="skill-category"><strong>Fokus:</strong> istraživanje provenijencije, etika informacija i Information Retrieval.</div>
+        <div class="skills-legend">
+            <div class="legend-item"><span class="dot dot-purple"></span> specijalizacija</div>
+            <div class="legend-item"><span class="dot dot-gold"></span> odlično poznavanje</div>
+            <div class="legend-item"><span class="dot dot-green"></span> napredno poznavanje</div>
+            <div class="legend-item"><span class="dot dot-blue"></span> interesovanje</div>
         </div>
+
+        <footer class="mobile-footer">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                <div style="display: flex; gap: 4px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 12px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 12px;">
+                </div>
+                <span style="font-weight: bold; opacity: 0.9;">Kod je napisan sa &hearts;.</span>
+            </div>
+
+            <div style="margin-bottom: 10px; line-height: 1.4; opacity: 0.8;">
+                Osim ako nije drugačije naznačeno, sav sadržaj je licenciran pod 
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.sr" target="_blank" style="color: inherit; font-weight: bold; text-decoration: underline;">CC0 1.0</a>.
+            </div>
+
+            <div style="opacity: 0.9;">
+                2026 // Nemanja Stojanović
+            </div>
+        </footer>
 
     </main>
 
-    <footer class="footer">
-        <div style="margin-bottom: 15px;">
-            2026 // Nemanja Stojanović
-        </div>
-        
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.6;">
-            <div style="display: flex; align-items: center; gap: 5px;">
-                <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 18px;">
-                <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 18px;">
-            </div>
-            <div style="font-size: 0.9em;">
-                Kod i sadržaj licencirani pod <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.sr-latn" target="_blank" style="text-decoration: none; color: inherit; font-weight: bold;">CC0 1.0</a>
-            </div>
-            <div style="font-size: 0.85em; margin-top: 5px; font-style: italic;">
-                Kreirano uz pomoć Google Gemini-ja
-            </div>
-        </div>
-    </footer>
+    <script>
+        document.querySelectorAll('details').forEach((el) => {
+            const toggleSpan = el.querySelector('.details-toggle');
+            if (!toggleSpan) return; // Prevent errors for details without toggle span
+            
+            const originalText = toggleSpan.innerText;
+
+            el.addEventListener('toggle', () => {
+                if (el.open) {
+                    // Replaces "prikaži" with "zatvori"
+                    toggleSpan.innerText = originalText.replace("prikaži", "zatvori");
+                } else {
+                    // Back to original
+                    toggleSpan.innerText = originalText;
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>
