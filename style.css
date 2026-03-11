@@ -347,6 +347,9 @@ details.pub-abstract[open] summary {
         border-right: none; 
         border-bottom: 1px solid var(--border-color); 
     }
+    
+    .legal-info { display: none; } /* Entfernt die Sidebar-Lizenz in der Mobilansicht */
+
     .main-content { margin-left: 0; padding: 40px 20px; }
     .about-grid { grid-template-columns: 1fr; }
     .timeline-container::before, .cv-item::before { display: none; }
