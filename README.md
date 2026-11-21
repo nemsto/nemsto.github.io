@@ -1,16 +1,13 @@
-## Hi there 👋
+Hey zusammen,
 
-<!--
-**nemsto/nemsto** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+dieses Repo ist auf GitHub hochgeladen und ist eine Seite, die als Visitenkarte dienen soll. Mehr nicht.
+Keine Werbung und keine Links, die nicht auf andere Repos verweisen.
 
-Here are some ideas to get you started:
+Falls es nötig sein sollte, mich kontaktieren zu wollen,
+können Informationen aus folgenden Profilseiten genutzt werden:
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<https://www.polsoz.fu-berlin.de/bibliothek/mitarbeiter/team/stojanovic_n/index.html>
+
+<https://www.ibi.hu-berlin.de/de/institut/personen/stojanovic>
+
+Ich bedanke mich für die Aufmerksamkeit!
