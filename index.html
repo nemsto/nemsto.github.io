@@ -3,13 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nemanja Stojanović | Über mich</title>
+    <title>Nemanja Stojanović</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .page-section {
+            margin-bottom: 60px;
+            scroll-margin-top: 2rem;
+        }
+    </style>
 </head>
 <body class="sidebar-layout">
 
@@ -20,11 +29,9 @@
                 <span class="title-pronouns">B. A. LIS • (er/ihm)</span>
             </h1>
             <p class="subtitle">
-                Bibliothekar, Masterstudent, SHK<br>
-  
+                Bibliothekar, Masterstudent, SHK
             </p>
-                <p class="subtitle">
-  
+            <p class="subtitle">
                 Humboldt-Universität zu Berlin,<br>
                 Freie Universität Berlin
             </p>
@@ -33,7 +40,7 @@
         <div class="sidebar-contact">
             <div class="contact-item">
                 <img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" alt="ORCID" class="orcid-icon">
-                <a href="https://orcid.org/0009-0003-0570-0823" target="_blank">0009-0003-0570-0823</a>
+                <a href="https://orcid.org/0009-0003-0570-0823" target="_blank" rel="noopener noreferrer">0009-0003-0570-0823</a>
             </div>
             <div class="contact-item email-box">
                 nemanja.stojanovic.1 (at) hu-berlin.de
@@ -41,9 +48,10 @@
         </div>
 
         <nav class="sidebar-nav">
-            <a href="index.html">1. Über mich</a>
-            <a href="erfahrungen.html">2. Erfahrungen</a>
-            <a href="publikationen.html">3. Publikationen</a>
+            <a href="#about">1. Über mich</a>
+            <a href="#cv">2. Erfahrungen</a>
+            <a href="#projekte">3. Publikationen</a>
+            <a href="#kontakt">4. Kontakt</a>
             
             <div class="lang-container">
                 <a href="en.html" class="lang-switch">English</a>
@@ -51,67 +59,302 @@
             </div>
         </nav>
 
-<div class="legal-info">
-    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-        <div style="display: flex; gap: 4px;">
-            <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 12px;">
-            <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 12px;">
-        </div>
-        <div style="font-size: 0.95em; opacity: 0.9; font-weight: bold;">
-            Der Code wurde mit &lt;3 geschrieben.
-        </div>
-    </div>
+        <div class="legal-info">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                <div style="display: flex; gap: 4px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 12px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 12px;">
+                </div>
+                <div style="font-size: 0.95em; opacity: 0.9; font-weight: bold;">
+                    Der Code wurde mit &lt;3 geschrieben.
+                </div>
+            </div>
 
-    <div style="font-size: 0.95em; opacity: 0.8; margin-bottom: 8px; line-height: 1.3;">
-        Sofern nicht anders angegeben, sind sämtliche Inhalte unter 
-        <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" style="text-decoration: underline; font-weight: bold;">CC0 1.0</a> lizenziert.
-    </div>
+            <div style="font-size: 0.95em; opacity: 0.8; margin-bottom: 8px; line-height: 1.3;">
+                Sofern nicht anders angegeben, sind sämtliche Inhalte unter 
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; font-weight: bold;">CC0 1.0</a> lizenziert.
+            </div>
 
-    <div style="font-size: 1em; opacity: 0.9;">
-        <span>2026 // Nemanja Stojanović</span>
-    </div>
-</div>
+            <div style="font-size: 1em; opacity: 0.9;">
+                <span>2026 // Nemanja Stojanović</span>
+            </div>
+        </div>
     </header>
 
     <main class="main-content">
-        <section class="intro-section">
-            <h2 id="about">Willkommen!</h2>
+
+        <!-- 1. ÜBER MICH -->
+        <section id="about" class="intro-section page-section">
+            <h2>Willkommen!</h2>
             
             <p class="lead-text">
-                Ich bin Masterstudent und studentische Hilfskraft am <a href="https://www.ibi.hu-berlin.de/de" target="_blank">Institut für Bibliotheks- und Informationswissenschaft</a> (IBI) der Humboldt-Universität zu Berlin.
+                Ich bin Masterstudent und studentische Hilfskraft am <a href="https://www.ibi.hu-berlin.de/de" target="_blank" rel="noopener noreferrer">Institut für Bibliotheks- und Informationswissenschaft</a> (IBI) der Humboldt-Universität zu Berlin.
                 Ich arbeite zudem an der Freien Universität zu Berlin als bibliothekarische Hilfskraft.
             </p>
 
-<div class="about-grid" style="grid-template-columns: 1fr;">
-    <div class="about-card">
-        <h3>Forschungsfokus</h3>
-        <p>
-           Interesse
-        </p>
-    </div>
-</div>
+            <div class="about-grid" style="grid-template-columns: 1fr;">
+                <div class="about-card">
+                    <h3>Forschungsfokus</h3>
+                    <p>
+                        Interesse
+                    </p>
+                </div>
+            </div>
+        </section>
 
-</section>
+        <!-- 2. ERFAHRUNGEN & FÄHIGKEITEN -->
+        <section id="cv" class="page-section">
+            <h2>Bibliothekarischer Werdegang</h2>
 
-<footer class="mobile-footer">
-    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
-        <div style="display: flex; gap: 4px;">
-            <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 12px;">
-            <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 12px;">
-        </div>
-        <span style="font-weight: bold; opacity: 0.9;">Der Code wurde mit &lt;3 geschrieben.</span>
-    </div>
+            <div class="timeline-container">
 
-    <div style="margin-bottom: 10px; line-height: 1.4; opacity: 0.8;">
-        Sofern nicht anders angegeben, sind sämtliche Inhalte unter 
-        <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" style="color: inherit; font-weight: bold; text-decoration: underline;">CC0 1.0</a> lizenziert.
-    </div>
+                <div class="cv-item">
+                    <span class="cv-date">Seit 09.09.2026</span>
+                    <div class="cv-content">
+                        <details>
+                            <summary>
+                                <div class="summary-header">
+                                    <strong>Studentischer Beschäftigter</strong>
+                                    <span class="institution">Humboldt-Universität zu Berlin, Institut für Bibliotheks- und Informationswissenschaft</span>
+                                    <span class="details-toggle">Aufgaben anzeigen</span>
+                                </div>
+                            </summary>
+                            <div class="work-details-content">
+                                <ul>
+                                    <li><strong>Lehre:</strong> Mitarbeit bei den Lehrveranstaltungen des Instituts.</li>
+                                    <li><strong>Berliner Handreichungen zur Bibliotheks- und Informationswissenschaft:</strong> Administrative Aufgaben und technische Unterstützung.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </div>
 
-    <div style="opacity: 0.9;">
-        2026 // Nemanja Stojanović
-    </div>
-</footer>
+                <div class="cv-item">
+                    <span class="cv-date">Seit 01.04.2026</span>
+                    <div class="cv-content">
+                        <details class="featured-degree">
+                            <summary>
+                                <div class="summary-header">
+                                    <strong>
+                                        M. A. Information Science
+                                        <span class="highlight-star">★</span>
+                                    </strong>
+                                    <span class="institution">Humboldt-Universität zu Berlin</span>
+                                </div>
+                            </summary>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="cv-item">
+                    <span class="cv-date">Seit 09.09.2024</span>
+                    <div class="cv-content">
+                        <details>
+                            <summary>
+                                <div class="summary-header">
+                                    <strong>Bibliothekarische Hilfskraft</strong>
+                                    <span class="institution">Freie Universität Berlin, Universitätsbibliothek</span>
+                                    <span class="details-toggle">Aufgaben anzeigen</span>
+                                </div>
+                            </summary>
+                            <div class="work-details-content">
+                                <ul>
+                                    <li><strong>Benutzerservice:</strong> Ausleihe, Rücknahme und Kontenverwaltung (Alma).</li>
+                                    <li><strong>Auskunftsdienst:</strong> Beratung zu Bestand und Bibliotheksbenutzung (Primo, KOBV etc.).</li>
+                                    <li><strong>Technischer Support:</strong> Hilfe bei der Nutzung der IT-Infrastruktur (PC, VPN etc.).</li>
+                                    <li><strong>Magazindienst:</strong> Bereitstellung geschützter Bestände.</li>
+                                    <li><strong>Aussonderung:</strong> Makulatur von Dubletten.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="cv-item">
+                    <span class="cv-date">01.03.2024 – 31.12.2024</span>
+                    <div class="cv-content">
+                        <details>
+                            <summary>
+                                <div class="summary-header">
+                                    <strong>Studentische Hilfskraft</strong>
+                                    <span class="institution">Deutsches Institut für Menschenrechte, Institutsbibliothek</span>
+                                    <span class="details-toggle">Aufgaben anzeigen</span>
+                                </div>
+                            </summary>
+                            <div class="work-details-content">
+                                <ul>
+                                    <li><strong>Erschließung:</strong> Aufsatz- & Monografien-Katalogisierung (RDA) in PICA (K10plus).</li>
+                                    <li><strong>Web-Redaktion:</strong> Pflege des Zeitschrifteninhaltsdienstes via TYPO3.</li>
+                                    <li><strong>Benutzungsdienst:</strong> Fernleihe, interne Ausleihe und Auskunft.</li>
+                                    <li><strong>Bestandsverwaltung:</strong> Loseblattsammlungen und Aufsicht.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="cv-item">
+                    <span class="cv-date">01.10.2021 – 23.09.2025</span>
+                    <div class="cv-content">
+                        <details class="featured-degree">
+                            <summary>
+                                <div class="summary-header">
+                                    <strong>
+                                        B. A. Bibliotheks- und Informationswissenschaft 
+                                        <span class="highlight-star">★</span>
+                                    </strong>
+                                    <span class="institution">Humboldt-Universität zu Berlin (Abschlussnote: 2,2)</span>
+                                    <span class="details-toggle">Studienschwerpunkte anzeigen</span>
+                                </div>
+                            </summary>
+                            <div class="work-details-content">
+                                <ul>
+                                    <li><strong>Zentrale Themen:</strong> Informations- und Kommunikationstechnologie, Informationsproduktion und -management, Informationsaufbereitung und -organisation & Human Information Behavior.</li>
+                                    <li><strong>Spezialisierung:</strong> Human Computer Interaction, wirtschaftliche Grundkompetenzen im Informationssektor & Öffentlichkeitsarbeit in Bibliotheken.</li>
+                                    <li><strong>Zweitfach:</strong> Geschichtswissenschaften (Abschlussnote 2,4).</li>
+                                    <li><strong>Fokus:</strong> Provenienzforschung zu NS-Raubgut in jüdischen Bibliotheken im Rahmen der Novemberpogrome 1938.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+            </div>
+
+            <h2 id="skills" style="margin-top: 60px;">Fähigkeiten & Interessen</h2>
+            
+            <div class="skills-tag-cloud">
+                <span class="tag tag-spezialisierung">Provenienzforschung</span>
+                <span class="tag tag-ausgepraegt">RDA</span>
+                <span class="tag tag-ausgepraegt">Linux</span>
+                <span class="tag tag-ausgepraegt">Alma</span>
+                <span class="tag tag-ausgepraegt">PICA (WinIBW)</span>
+                <span class="tag tag-sehrgut">Zotero</span>
+                <span class="tag tag-interesse">Information Retrieval</span>
+                <span class="tag tag-interesse">Informationsethik</span>
+                <span class="tag tag-ausgepraegt">K10plus</span>
+                <span class="tag tag-sehrgut">TYPO3</span>
+                <span class="tag tag-ausgepraegt">MARC21</span>
+                <span class="tag tag-interesse">UX</span>
+                <span class="tag tag-ausgepraegt">Englisch (B2/C1)</span>
+                <span class="tag tag-interesse">Python</span>
+                <span class="tag tag-sehrgut">MS Office</span>
+                <span class="tag tag-sehrgut">LibreOffice</span>
+                <span class="tag tag-interesse">Barrierefreiheit</span>
+                <span class="tag tag-ausgepraegt">HTML-Markup</span>
+                <span class="tag tag-interesse">TeX</span>
+                <span class="tag tag-sehrgut">Deutsch & Serbokroatisch (2L1)</span>
+            </div>
+
+            <div class="skills-legend">
+                <div class="legend-item"><span class="dot dot-purple"></span> Spezialisierung</div>
+                <div class="legend-item"><span class="dot dot-gold"></span> sehr gut</div>
+                <div class="legend-item"><span class="dot dot-green"></span> ausgeprägt</div>
+                <div class="legend-item"><span class="dot dot-blue"></span> Interesse</div>
+            </div>
+        </section>
+
+        <!-- 3. PUBLIKATIONEN -->
+        <section id="projekte" class="page-section">
+            <h2>Publikationen</h2>
+
+            <div class="timeline-container">
+                <div class="cv-item">
+                    <span class="cv-date">Dezember 2025</span>
+                    <div class="cv-content">
+                        <div class="pub-card">
+                            <p class="pub-title">
+                                <strong>Stojanović, N. (2025)</strong>. Provenienzforschung zu NS-Raubgut in Bibliotheken. 
+                                <em>Berliner Handreichungen zur Bibliotheks- und Informationswissenschaft</em>, 566.
+                            </p>
+                            
+                            <div class="pub-links">
+                                <a href="https://edoc.hu-berlin.de/collections/727648d3-78c8-4cc0-8556-5d80f75be349/search" target="_blank" rel="noopener noreferrer">edoc-Server</a>
+                                <a href="https://doi.org/10.18452/35711" target="_blank" rel="noopener noreferrer">DOI: 10.18452/35711</a>
+                                <a href="https://edoc.hu-berlin.de/server/api/core/bitstreams/3c5c2801-a7ec-404d-82c5-af274c706bbf/content" target="_blank" rel="noopener noreferrer" class="pdf-link">PDF Download</a>
+                            </div>
+
+                            <details class="pub-abstract">
+                                <summary>Abstract lesen</summary>
+                                <div class="abstract-text">
+                                    Die vorliegende Bachelorarbeit untersucht die Darstellung der Provenienzforschung zu NS-Raubgut in Bibliotheken anhand eines Korpus von 70 deutschsprachigen Fachpublikationen aus den Jahren 2014 bis 2024. Es wurden 53 Bibliotheken mit 58 Standorten im deutschsprachigen Raum als Akteure identifiziert. Dabei liegen die Forschungsschwerpunkte in Deutschland und Österreich, während in der Schweiz keine einschlägigen Projekte nachweisbar sind. Die Analyse zeigt, dass das Deutsche Zentrum Kulturgutverluste in Deutschland als prägende Förderinstitution fungiert. Methodisch dominieren standardisierte Verfahren, insbesondere systematische Bestandsprüfungen und Stichprobenuntersuchungen in Form von Erstchecks, die im Rahmen von Förderprogrammen durchgeführt werden. Die Ergebnisse werden überwiegend in Bibliothekskatalogen oder spezialisierten Datenbanken veröffentlicht. Als zentrale Herausforderungen nennt die Fachliteratur die schwierige Quellenlage und die Komplexität der Ermittlung von Erb:innen oder Rechtsnachfolger:innen. Außerdem geht hervor, dass die Provenienzforschung zu NS-Raubgut in Bibliotheken als Daueraufgabe verankert und durch feste Strukturen, gemeinsame Standards sowie eine nachhaltige Forschungsinfrastruktur gesichert werden sollte.
+                                </div>
+                            </details>
+                                
+                            <div class="pub-license" style="display: flex; align-items: center; gap: 8px; margin-top: 15px;">
+                                <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 16px;">
+                                <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="BY" style="height: 16px;">
+                                <span style="font-size: 0.85em;">Die Bachelorarbeit wurde unter <strong>CC BY 4.0</strong> lizenziert.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KONTAKT -->
+        <section id="kontakt" class="page-section">
+            <h2>Kontakt</h2>
+
+            <div class="about-grid" style="grid-template-columns: 1fr;">
+                <div class="about-card">
+                    <h3>Institutionelle Profile</h3>
+                    <p>
+                        Weitere Informationen sowie aktuelle Kontaktdaten finden sich auf meinen Mitarbeiter:innenseiten:
+                    </p>
+                    <ul>
+                        <li>
+                            <a href="https://www.ibi.hu-berlin.de/de/institut/personen/stojanovic" target="_blank" rel="noopener noreferrer">
+                                Humboldt-Universität zu Berlin – Institut für Bibliotheks- und Informationswissenschaft (IBI)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.polsoz.fu-berlin.de/bibliothek/mitarbeiter/team/stojanovic_n/index.html" target="_blank" rel="noopener noreferrer">
+                                Freie Universität Berlin – Universitätsbibliothek
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mobile-footer">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                <div style="display: flex; gap: 4px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="height: 12px;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/zero.svg" alt="0" style="height: 12px;">
+                </div>
+                <span style="font-weight: bold; opacity: 0.9;">Der Code wurde mit &lt;3 geschrieben.</span>
+            </div>
+
+            <div style="margin-bottom: 10px; line-height: 1.4; opacity: 0.8;">
+                Sofern nicht anders angegeben, sind sämtliche Inhalte unter 
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" target="_blank" rel="noopener noreferrer" style="color: inherit; font-weight: bold; text-decoration: underline;">CC0 1.0</a> lizenziert.
+            </div>
+
+            <div style="opacity: 0.9;">
+                2026 // Nemanja Stojanović
+            </div>
+        </footer>
+
     </main>
+
+    <script>
+        document.querySelectorAll('details').forEach((el) => {
+            const toggleSpan = el.querySelector('.details-toggle');
+            if (!toggleSpan) return;
+
+            const originalText = toggleSpan.innerText;
+
+            el.addEventListener('toggle', () => {
+                if (el.open) {
+                    toggleSpan.innerText = originalText.replace("anzeigen", "zuklappen");
+                } else {
+                    toggleSpan.innerText = originalText;
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>

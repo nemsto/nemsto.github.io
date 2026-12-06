@@ -22,10 +22,10 @@ Nothing more.
 No advertising and no links that don't point to other repositories.
 
 If you need to get in touch with me, 
-you can use the contact details listed on the following profile pages:
+you can use the contact details on the following profile pages:
 
-https://www.polsoz.fu-berlin.de/bibliothek/mitarbeiter/team/stojanovic_n/index.html
+<https://www.polsoz.fu-berlin.de/bibliothek/mitarbeiter/team/stojanovic_n/index.html>
 
-https://www.ibi.hu-berlin.de/de/institut/personen/stojanovic
+<https://www.ibi.hu-berlin.de/de/institut/personen/stojanovic>
 
 Thanks for your attention!
