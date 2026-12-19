@@ -42,14 +42,15 @@ button.cmd:hover{border-color:var(--a);color:var(--a)}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.75rem}
 .cv details{border-top:1px solid var(--l);padding:.5rem 0}.cv details:first-child{border:0;padding-top:0}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-.cv-h{display:grid;grid-template-columns:11rem 1fr auto;gap:.2rem 1rem;align-items:baseline}
+.cv-h{display:grid;grid-template-columns:8.25rem minmax(0,1fr) auto;gap:.2rem .85rem;align-items:baseline}
 .cv strong{color:var(--str);font-weight:600}
-.d{position:relative;padding-left:1rem;font-size:.82rem;color:var(--num)}
+.d{position:relative;padding-left:1rem;font-size:.82rem;color:var(--num);white-space:nowrap}
 .d::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:.45rem;height:.45rem;background:var(--l)}
 .d.live::before{background:var(--ok)}
 .t::after{content:"[+]";font-size:.78rem;color:var(--kw)}details[open] .t::after{content:"[-]";color:var(--a)}
-.cv ul{margin:.45rem 0 .1rem 12rem;padding-left:1rem;color:var(--m);font-size:.86rem}
-.kv{display:grid;grid-template-columns:11rem 1fr;gap:.2rem 1rem;padding:.3rem 0;font-size:.88rem}.kv b{color:var(--fg);font-weight:400}.kv b::before{content:".";color:var(--kw)}
+.cv ul{margin:.45rem 0 .1rem 9.1rem;padding-left:1rem;color:var(--m);font-size:.86rem}
+.kv{display:grid;grid-template-columns:8.25rem minmax(0,1fr);gap:.2rem .85rem;padding:.3rem 0;font-size:.88rem}.kv b{color:var(--fg);font-weight:400}.kv b::before{content:".";color:var(--kw)}
+.links-row{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:.45rem 1.25rem;font-size:.88rem}
 pre{margin:.65rem 0 0;padding:.8rem .95rem;background:var(--s);border:1px solid var(--l);overflow-x:auto;font-size:.78rem;line-height:1.5}
 .bib-kw{color:var(--kw)}.bib-str{color:var(--str)}.bib-num{color:var(--num)}
 @media(max-width:640px){.cv-h,.kv{grid-template-columns:1fr}.cv ul{margin-left:0}.r{margin-left:0}}
@@ -63,7 +64,7 @@ pre{margin:.65rem 0 0;padding:.8rem .95rem;background:var(--s);border:1px solid 
       <h1>Nemanja Stojanović <span class="m" style="font-size:.85rem;font-weight:400">(he/him)</span></h1>
       <span class="m" style="font-size:.78rem">CC0-1.0</span>
     </div>
-    <p class="m" style="margin:.35rem 0 .75rem">B.A. LIS (2025), M.A. Information Science (student)<br>Student Assistant @IBI(HUB) & Library Assistant @UL(FUB)</p>
+    <p class="m" style="margin:.35rem 0 .75rem">B.A. LIS (2025), M.A. Information Science (student)<br>Student Assistant @IBI(HUB) &amp; Library Assistant @UL(FUB)</p>
     <nav>
       <a href="#cv">infos</a><a href="#skills">skills</a><a href="#pubs">pubs</a><a href="#links">contact</a>
       <span class="r">
@@ -76,11 +77,11 @@ pre{margin:.65rem 0 0;padding:.8rem .95rem;background:var(--s);border:1px solid 
     <section id="cv">
       <div class="sec-head"><h2>infos</h2><button class="cmd" id="all" type="button">toggle all</button></div>
       <div class="cv">
-        <details><summary><span class="cv-h"><span class="d live">2026-09–now</span><span><strong>Student Assistant</strong><br>Berlin School of Library and Information Science</span><span class="t"></span></span></summary><ul><li>Teaching support: courses and seminars.</li><li>Editorial series (BHR — Berliner Handreichungen zur Bibliotheks- und Informationswissenschaft): editorial work, metadata, infrastructure.</li></ul></details>
-<details><summary><span class="cv-h"><span class="d live">2026-04–now</span><span><strong>M.A. Information Science</strong><br>Berlin School of Library and Information Science</span><span class="t"></span></span></summary><ul><li>Graduate studies at IBI.</li></ul></details>
-<details><summary><span class="cv-h"><span class="d live">2024-09–now</span><span><strong>Library Assistant</strong><br>Freie Universität Berlin — University Library</span><span class="t"></span></span></summary><ul><li>Access Services &amp; Weeding: Alma accounts, circulation, returns.</li><li>IT &amp; Collections: Primo, KOBV, PC/VPN, stacks, duplicates.</li></ul></details>
-<details><summary><span class="cv-h"><span class="d">2024-03–2024-12</span><span><strong>Student Assistant</strong><br>German Institute for Human Rights</span><span class="t"></span></span></summary><ul><li>Cataloging: RDA in PICA (K10plus).</li><li>Operations: TYPO3 content service, interlibrary loan, holdings.</li></ul></details>
-<details><summary><span class="cv-h"><span class="d">2021-10–2025-09</span><span><strong>B.A. LIS &amp; History (2.2)</strong><br>Humboldt-Universität zu Berlin</span><span class="t"></span></span></summary><ul><li>Minor: History (2.4).</li><li>Focus: provenance research on Nazi-looted cultural property.</li></ul></details>
+        <details><summary><span class="cv-h"><span class="d live">2026-09–now</span><span><strong>Student Assistant</strong><br>Humboldt-Universität zu Berlin</span><span class="t"></span></span></summary><ul><li>Teaching support: courses and seminars.</li><li>Editorial series (BHR — Berliner Handreichungen zur Bibliotheks- und Informationswissenschaft): editorial work, metadata, infrastructure.</li></ul></details>
+        <details><summary><span class="cv-h"><span class="d live">2026-04–now</span><span><strong>M.A. Information Science</strong><br>Humboldt-Universität zu Berlin</span><span class="t"></span></span></summary><ul><li>Graduate studies at the Berlin School of Library and Information Science (IBI).</li></ul></details>
+        <details><summary><span class="cv-h"><span class="d live">2024-09–now</span><span><strong>Library Assistant</strong><br>Freie Universität Berlin</span><span class="t"></span></span></summary><ul><li>Access Services &amp; Weeding: Alma accounts, circulation, returns.</li><li>IT &amp; Collections: Primo, KOBV, PC/VPN, stacks, duplicates.</li></ul></details>
+        <details><summary><span class="cv-h"><span class="d">2024-03–2024-12</span><span><strong>Student Assistant</strong><br>German Institute for Human Rights</span><span class="t"></span></span></summary><ul><li>Cataloging: RDA in PICA (K10plus).</li><li>Operations: TYPO3 content service, interlibrary loan, holdings.</li></ul></details>
+        <details><summary><span class="cv-h"><span class="d">2021-10–2025-09</span><span><strong>B.A. LIS &amp; History (2.2)</strong><br>Humboldt-Universität zu Berlin</span><span class="t"></span></span></summary><ul><li>Minor: History (2.4).</li><li>Focus: provenance research on Nazi-looted cultural property.</li></ul></details>
       </div>
     </section>
     <section id="skills">
@@ -103,12 +104,12 @@ pre{margin:.65rem 0 0;padding:.8rem .95rem;background:var(--s);border:1px solid 
         <pre><code id="bib"><span class="bib-kw">@thesis</span>{stojanovic2025,author={<span class="bib-str">Stojanović, Nemanja</span>},title={<span class="bib-str">Provenienzforschung zu NS-Raubgut in Bibliotheken</span>},series={<span class="bib-str">Berliner Handreichungen zur Bibliotheks- und Informationswissenschaft</span>},number={<span class="bib-num">566</span>},year={<span class="bib-num">2025</span>},doi={<span class="bib-str">10.18452/35711</span>},note={<span class="bib-str">CC BY 4.0</span>}}</code></pre>
       </details>
     </section>
-<section id="links">
+    <section id="links">
       <div class="sec-head">
         <h2>contact</h2>
         <button class="cmd" id="mail" type="button" aria-label="E-Mail-Adresse kopieren: nemsto at posteo.com">nemsto [at] posteo.com</button>
       </div>
-      <div class="row" style="justify-content:flex-start;align-items:center;gap:.45rem 1.25rem;font-size:.88rem">
+      <div class="links-row">
         <a href="https://www.ibi.hu-berlin.de/de/institut/personen/stojanovic" target="_blank" rel="noopener">HUB</a>
         <a href="https://www.polsoz.fu-berlin.de/bibliothek/mitarbeiter/team/stojanovic_n/index.html" target="_blank" rel="noopener">FUB</a>
         <a href="https://github.com/nemsto/" target="_blank" rel="noopener">github</a>
