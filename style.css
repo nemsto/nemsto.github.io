@@ -78,9 +78,8 @@ nav{
   font-size:.86rem;
 }
 .nav-controls{
-  display:flex;flex-wrap:nowrap;align-items:center;gap:.3rem;
+  display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .35rem;
   margin-top:.65rem;padding-top:.65rem;border-top:1px solid var(--line);
-  overflow-x:auto;
 }
 
 button.cmd{
@@ -88,7 +87,7 @@ button.cmd{
   border:1px solid var(--line);padding:.24rem .45rem;cursor:pointer;white-space:nowrap;
 }
 button.cmd:hover{color:var(--accent);border-color:var(--accent)}
-button.cmd kbd{font:inherit;color:var(--kw)}
+button.cmd kbd{font:inherit;color:var(--kw);margin-right:.12rem}
 button.copy-btn{padding:.12rem .35rem;font-size:.7rem;vertical-align:baseline}
 
 .help-bar{
@@ -156,7 +155,7 @@ pre{
   header,section,footer{padding:.9rem .95rem}
   h1{font-size:1.12rem}
   .nav-links{gap:.45rem .9rem;font-size:.84rem}
-  .nav-controls{flex-wrap:wrap;overflow-x:visible;gap:.4rem}
+  .nav-controls{gap:.4rem}
   button.cmd{padding:.38rem .55rem;font-size:.78rem}
   .cv-entry>summary{
     grid-template-columns:minmax(0,1fr) auto;
