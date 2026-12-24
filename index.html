@@ -93,8 +93,8 @@ try{
     </section>
   </main>
   <footer class="foot-row">
-    <span>CC0-1.0 // 2026–2027, Nemanja Stojanović</span>
-    <span class="muted">updated <time id="last-commit"></time></span>
+    <span>CC0-1.0 // 2027, Nemanja Stojanović</span>
+    <span class="muted">updated <time id="last-commit">–</time></span>
   </footer>
 </div>
 <script>
@@ -139,11 +139,10 @@ try{
       const c=data&&data[0];
       if(!c)return;
       const d=c.commit.committer.date.slice(0,10);
-      const s=c.sha.slice(0,7);
       const el=document.getElementById('last-commit');
       if(el){
-        el.textContent=`${d} · ${s}`;
-        el.setAttribute('datetime',c.commit.committer.date);
+        el.textContent=d;
+        el.setAttribute('datetime',d);
       }
     })
     .catch(()=>{});

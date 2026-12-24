@@ -118,10 +118,21 @@ pre{
 }
 
 @media (max-width:640px){
-  body{padding:1.5rem 1rem 3rem}
-  .nav-controls{flex-wrap:wrap;overflow-x:visible}
-  .cv-entry>summary{grid-template-columns:1fr auto}
-  .cv-notes{margin-left:0}
+  body{padding:1rem .75rem 2.5rem}
+  .wrap{overflow-x:clip}
+  header,section,footer{padding:.9rem .95rem}
+  h1{font-size:1.12rem}
+  .nav-links{gap:.45rem .9rem;font-size:.84rem}
+  .nav-controls{flex-wrap:wrap;overflow-x:visible;gap:.4rem}
+  button.cmd{padding:.38rem .55rem;font-size:.78rem}
+  .cv-entry>summary{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:.15rem .6rem;
+  }
+  .cv-date{grid-column:1 / -1;padding-left:.9rem}
+  .cv-toggle{grid-column:2;grid-row:2;align-self:start}
+  .cv-notes{margin:.4rem 0 .1rem;padding-left:.95rem}
+  footer,.foot-row{flex-direction:column;align-items:flex-start;gap:.2rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
