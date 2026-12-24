@@ -34,6 +34,7 @@
   <header>
     <div class="head-row">
       <h1>Nemanja Stojanović <span class="muted">(he/him)</span></h1>
+      <button class="cmd" id="hb" type="button" title="shortcuts (?)" aria-expanded="false" aria-controls="help-bar"><kbd>?</kbd></button>
     </div>
     <p class="subtitle">B.A. LIS (2025), M.A. Information Science (student)<br>Student Assistant @IBI(HUB) &amp; Library Assistant @UL(FUB)</p>
     <p class="meta-line">I am a graduate student in Information Science at the Berlin School of Library and Information Science, working at both the Chair of Information Retrieval and the Library for Social Studies and East European Studies at Freie Universität Berlin.</p>
@@ -52,38 +53,57 @@
         <button class="cmd" id="fb" type="button" title="font (f)"><kbd>(f)</kbd>ont: <span id="fv">mono</span></button>
         <button class="cmd" id="cb" type="button" title="contrast (c)" aria-pressed="false"><kbd>(c)</kbd>on: <span id="cv">normal</span></button>
         <button class="cmd" id="zb" type="button" title="zoom (z)"><kbd>(z)</kbd>oom: <span id="zv">100%</span></button>
+        <button class="cmd" id="rb" type="button" title="reset (r)"><kbd>(r)</kbd>eset</button>
       </div>
     </nav>
+    <div id="help-bar" class="help-bar" hidden aria-label="Keyboard shortcuts">
+      <span><kbd>m</kbd> mode</span>
+      <span><kbd>s</kbd> syntax</span>
+      <span><kbd>f</kbd> font</span>
+      <span><kbd>c</kbd> contrast</span>
+      <span><kbd>z</kbd> zoom</span>
+      <span><kbd>r</kbd> reset</span>
+      <span><kbd>/</kbd> filter</span>
+      <span><kbd>?</kbd> help</span>
+      <span><kbd>Esc</kbd> close</span>
+    </div>
   </header>
   <main>
     <section id="stations">
       <div class="sec-head">
         <h2>stations</h2>
-        <button class="cmd" id="all" type="button" aria-expanded="false">toggle all</button>
+        <div class="sec-actions">
+          <button class="cmd" id="filter-btn" type="button" title="filter (/)" aria-expanded="false" aria-controls="filter-input"><kbd>/</kbd> filter</button>
+          <button class="cmd" id="all" type="button" aria-expanded="false">toggle all</button>
+        </div>
+      </div>
+      <div id="filter-wrap" class="filter-wrap" hidden>
+        <input id="filter-input" type="search" placeholder="filter stations (e.g. Alma, RDA, 2026)…" autocomplete="off" aria-label="Filter stations">
+        <span id="filter-count" class="muted" aria-live="polite"></span>
       </div>
       <div class="cv-list">
-        <details class="cv-entry">
+        <details class="cv-entry" id="hub-shk">
           <summary><span class="cv-date live">2026-09–now</span><span><strong>Student Assistant</strong><br>Humboldt-Universität zu Berlin</span><span class="cv-toggle"></span></summary>
           <ul class="cv-notes">
             <li>Teaching support: courses and seminars.</li>
             <li>BHR editorial work, metadata, infrastructure.</li>
           </ul>
         </details>
-        <details class="cv-entry">
+        <details class="cv-entry" id="hub-ma">
           <summary><span class="cv-date live">2026-04–now</span><span><strong>M.A. Information Science</strong><br>Humboldt-Universität zu Berlin</span><span class="cv-toggle"></span></summary>
           <ul class="cv-notes">
             <li>Graduate studies at IBI.</li>
             <li>Focus: Information Governance &amp; Information Ethics (1.0), Cultural Heritage and Digital Transformation (1.0), Data Analysis &amp; Evaluation.</li>
           </ul>
         </details>
-        <details class="cv-entry">
+        <details class="cv-entry" id="fub-bswo">
           <summary><span class="cv-date live">2024-09–now</span><span><strong>Library Assistant</strong><br>Freie Universität Berlin</span><span class="cv-toggle"></span></summary>
           <ul class="cv-notes">
             <li>Alma circulation, returns, weeding.</li>
             <li>Primo, KOBV, PC/VPN, stacks, duplicates.</li>
           </ul>
         </details>
-        <details class="cv-entry">
+        <details class="cv-entry" id="dimr">
           <summary><span class="cv-date">2024-03–2024-12</span><span><strong>Student Assistant</strong><br>German Institute for Human Rights</span><span class="cv-toggle"></span></summary>
           <ul class="cv-notes">
             <li>Cataloging: RDA article cataloging with PICA in K10plus; subject indexing.</li>
@@ -91,11 +111,11 @@
             <li>Collections &amp; UX: Loose-leaf updates, TYPO3 journal contents service, signage.</li>
           </ul>
         </details>
-        <details class="cv-entry">
+        <details class="cv-entry" id="hub-ba">
           <summary><span class="cv-date">2021-10–2025-09</span><span><strong>B.A. Library- and Information Science</strong><br>Humboldt-Universität zu Berlin</span><span class="cv-toggle"></span></summary>
           <ul class="cv-notes">
             <li>Minor: <strong>History</strong>. Provenance research on Nazi-looted cultural property linked to the 1938 pogroms.</li>
-            <li>Thesis: <strong>Provenienzforschung zu NS-Raubgut in Bibliotheken</strong>, <a href="https://doi.org/10.18452/35711" target="_blank" rel="noopener">doi:10.18452/35711</a>, <a href="https://edoc.hu-berlin.de/server/api/core/bitstreams/3c5c2801-a7ec-404d-82c5-af274c706bbf/content" target="_blank" rel="noopener">pdf</a>
+            <li>Thesis: <strong>Provenienzforschung zu NS-Raubgut in Bibliotheken</strong>, <a href="https://doi.org/10.18452/35711" target="_blank" rel="noopener">doi:10.18452/35711</a> <button class="cmd copy-btn" type="button" data-copy="https://doi.org/10.18452/35711">copy</button>, <a href="https://edoc.hu-berlin.de/server/api/core/bitstreams/3c5c2801-a7ec-404d-82c5-af274c706bbf/content" target="_blank" rel="noopener">pdf</a>
             </li>
           </ul>
         </details>
@@ -107,5 +127,6 @@
     <span class="muted">updated <time id="last-commit">–</time></span>
   </footer>
 </div>
+<div id="status-live" class="sr-only" aria-live="polite"></div>
 </body>
 </html>
