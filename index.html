@@ -1,23 +1,31 @@
 <!doctype html>
-<html lang="de" data-mode="dark" data-syntax="ide" data-font="mono" data-contrast="normal" data-size="1">
+<html lang="de" data-mode="dark" data-mode-pref="auto" data-syntax="ide" data-font="mono" data-contrast="normal" data-size="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Nemanja Stojanović</title>
 <script>
-const M=['dark','grey','light'],S=['ide','neon','solar'],F=['mono','sans'],C=['normal','high'],Z=['1','2','3'],r=document.documentElement;
-try{
-  const g=k=>localStorage.getItem(k);
-  const m=g('nemsto_m'),s=g('nemsto_s'),f=g('nemsto_f'),c=g('nemsto_c'),z=g('nemsto_z');
-  r.dataset.mode=M.includes(m)?m:matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';
-  r.dataset.syntax=S.includes(s)?s:'ide';
-  r.dataset.font=F.includes(f)?f:'mono';
-  r.dataset.contrast=C.includes(c)?c:'normal';
-  r.dataset.size=Z.includes(z)?z:'1';
-}catch{}
+(() => {
+  try {
+    const r = document.documentElement;
+    const pref = localStorage.getItem('nemsto_m') || 'auto';
+    const isLight = matchMedia('(prefers-color-scheme: light)').matches;
+    r.dataset.modePref = pref;
+    r.dataset.mode = pref === 'auto' ? (isLight ? 'light' : 'dark') : pref;
+    for (const [k, attr, fallback] of [
+      ['nemsto_s', 'syntax', 'ide'],
+      ['nemsto_f', 'font', 'mono'],
+      ['nemsto_c', 'contrast', 'normal'],
+      ['nemsto_z', 'size', '1'],
+    ]) {
+      r.dataset[attr] = localStorage.getItem(k) || fallback;
+    }
+  } catch {}
+})();
 </script>
 <link rel="stylesheet" href="style.css">
+<script src="theme.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nemanja Stojanović","sameAs":["https://orcid.org/0009-0003-0570-0823","https://github.com/nemsto/nemsto.github.io","https://gitlab.com/stojanne","https://openbiblio.social/@nemsto"]}</script>
 </head>
 <body>
@@ -39,7 +47,7 @@ try{
         <a href="https://openbiblio.social/@nemsto" target="_blank" rel="noopener me">mastodon</a>
       </div>
       <div class="nav-controls" role="group" aria-label="Display settings">
-        <button class="cmd" id="mb" type="button" title="mode (m)"><kbd>(m)</kbd>ode: <span id="mv">dark</span></button>
+        <button class="cmd" id="mb" type="button" title="mode (m)"><kbd>(m)</kbd>ode: <span id="mv">auto</span></button>
         <button class="cmd" id="sb" type="button" title="syntax (s)"><kbd>(s)</kbd>yntax: <span id="sv">ide</span></button>
         <button class="cmd" id="fb" type="button" title="font (f)"><kbd>(f)</kbd>ont: <span id="fv">mono</span></button>
         <button class="cmd" id="cb" type="button" title="contrast (c)" aria-pressed="false"><kbd>(c)</kbd>on: <span id="cv">normal</span></button>
@@ -65,15 +73,14 @@ try{
           <summary><span class="cv-date live">2026-04–now</span><span><strong>M.A. Information Science</strong><br>Humboldt-Universität zu Berlin</span><span class="cv-toggle"></span></summary>
           <ul class="cv-notes">
             <li>Graduate studies at IBI.</li>
-            <li>Focus: Information Governance and Ethics, Cultural Heritage and Digital Transformation, Bibliometrics.</li>
+            <li>Focus: Information Governance &amp; Information Ethics (1.0), Cultural Heritage and Digital Transformation (1.0), Data Analysis &amp; Evaluation.</li>
           </ul>
         </details>
         <details class="cv-entry">
-          <summary><span class="cv-date live">2024-09–now</span><span><strong>Library Assistant</strong><br>Freie Universität Berlin (BSwO)</span><span class="cv-toggle"></span></summary>
+          <summary><span class="cv-date live">2024-09–now</span><span><strong>Library Assistant</strong><br>Freie Universität Berlin</span><span class="cv-toggle"></span></summary>
           <ul class="cv-notes">
-            <li>Circulation &amp; desk: Alma loans, returns, renewals, accounts, reference (mostly late shifts).</li>
-            <li>Stacks &amp; reading room: closed-stack retrieval, protected holdings, entrance/exit supervision.</li>
-            <li>Infrastructure &amp; weeding: thin clients, printers, scanners, Wi-Fi; duplicate deaccessioning prep.</li>
+            <li>Alma circulation, returns, weeding.</li>
+            <li>Primo, KOBV, PC/VPN, stacks, duplicates.</li>
           </ul>
         </details>
         <details class="cv-entry">
@@ -100,56 +107,5 @@ try{
     <span class="muted">updated <time id="last-commit">–</time></span>
   </footer>
 </div>
-<script>
-(()=>{
-  const r=document.documentElement;
-  const mb=document.getElementById('mb'),sb=document.getElementById('sb'),fb=document.getElementById('fb'),cb=document.getElementById('cb'),zb=document.getElementById('zb');
-  const mv=document.getElementById('mv'),sv=document.getElementById('sv'),fv=document.getElementById('fv'),cv=document.getElementById('cv'),zv=document.getElementById('zv');
-  const ZL={'1':'100%','2':'115%','3':'125%'};
-  const sync=()=>{
-    mv.textContent=r.dataset.mode;
-    sv.textContent=r.dataset.syntax;
-    fv.textContent=r.dataset.font;
-    cv.textContent=r.dataset.contrast;
-    zv.textContent=ZL[r.dataset.size]||'100%';
-    cb.setAttribute('aria-pressed',String(r.dataset.contrast==='high'));
-  };
-  const cycle=(a,l,k)=>{const v=l[(l.indexOf(r.dataset[a])+1)%l.length];r.dataset[a]=v;try{localStorage.setItem(k,v)}catch{}sync()};
-  sync();
-  mb.onclick=()=>cycle('mode',M,'nemsto_m');
-  sb.onclick=()=>cycle('syntax',S,'nemsto_s');
-  fb.onclick=()=>cycle('font',F,'nemsto_f');
-  cb.onclick=()=>cycle('contrast',C,'nemsto_c');
-  zb.onclick=()=>cycle('size',Z,'nemsto_z');
-  const ds=[...document.querySelectorAll('.cv-entry')];
-  const allBtn=document.getElementById('all');
-  allBtn.onclick=()=>{
-    const o=!ds.every(d=>d.open);
-    ds.forEach(d=>d.open=o);
-    allBtn.setAttribute('aria-expanded',String(o));
-  };
-  addEventListener('keydown',e=>{
-    if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
-    if(e.key==='m')mb.click();
-    if(e.key==='s')sb.click();
-    if(e.key==='f')fb.click();
-    if(e.key==='c')cb.click();
-    if(e.key==='z')zb.click();
-  });
-  fetch('https://api.github.com/repos/nemsto/nemsto.github.io/commits?per_page=1')
-    .then(res=>res.ok?res.json():null)
-    .then(data=>{
-      const c=data&&data[0];
-      if(!c)return;
-      const d=c.commit.committer.date.slice(0,10);
-      const el=document.getElementById('last-commit');
-      if(el){
-        el.textContent=d;
-        el.setAttribute('datetime',d);
-      }
-    })
-    .catch(()=>{});
-})();
-</script>
 </body>
 </html>
