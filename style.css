@@ -59,7 +59,7 @@ footer,.foot-row{
 }
 .head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 1rem}
 h1{margin:0;font-size:1.25rem}
-h1::before{content:"const ";color:var(--kw);font-weight:400}
+h1::before{content:none;color:var(--kw);font-weight:400}
 h1 span{font-size:.85rem;font-weight:400}
 .muted{color:var(--muted)}
 .subtitle{margin:.35rem 0 0;color:var(--muted)}
