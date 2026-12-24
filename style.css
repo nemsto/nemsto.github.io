@@ -48,7 +48,10 @@ a:hover{text-decoration:underline}
 .skip-link:focus{left:.75rem;top:.75rem}
 
 header,section,footer{padding:1.1rem 1.25rem;border-bottom:1px solid var(--line)}
-footer{border-bottom:0;color:var(--muted);font-size:.78rem}
+footer,.foot-row{
+  border-bottom:0;color:var(--muted);font-size:.78rem;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem 1rem;
+}
 .head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 1rem}
 h1{margin:0;font-size:1.25rem}
 h1::before{content:"const ";color:var(--kw);font-weight:400}
