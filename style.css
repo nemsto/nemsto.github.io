@@ -101,6 +101,11 @@ h2::before{content:"// ";color:var(--muted);font-weight:400}
 .cv-date{position:relative;padding-left:1rem;font-size:.82rem;color:var(--num);white-space:nowrap}
 .cv-date::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:.45rem;height:.45rem;background:var(--line)}
 .cv-date.live::before{background:var(--ok)}
+@keyframes pulse-live{
+  0%,100%{opacity:1}
+  50%{opacity:.25}
+}
+.cv-date.live::before{animation:pulse-live 2.2s ease-in-out infinite}
 .cv-toggle::after{content:"[+]";font-size:.78rem;color:var(--kw)}
 .cv-entry[open]>summary .cv-toggle::after{content:"[-]";color:var(--accent)}
 .cv-notes{margin:.45rem 0 .1rem 9.1rem;padding-left:1rem;color:var(--muted);font-size:.86rem}
@@ -136,6 +141,7 @@ pre{
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .cv-date.live::before{animation:none;opacity:1}
 }
 @media print{
   body{background:#fff;color:#000;padding:0}
