@@ -6,134 +6,106 @@
 <meta name="color-scheme" content="dark light">
 <title>Nemanja Stojanović</title>
 <script>
-  const MODES = ['dark','grey','light'];
-  const SYNTAX = ['ide','neon','solar'];
-  const r = document.documentElement;
-  const m = localStorage.getItem('nemsto-mode');
-  const s = localStorage.getItem('nemsto-syntax');
-  r.dataset.mode = MODES.includes(m) ? m : (matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');
-  r.dataset.syntax = SYNTAX.includes(s) ? s : 'ide';
+const M=['dark','grey','light'],S=['ide','neon','solar'],r=document.documentElement;
+try{
+  const m=localStorage.getItem('nemsto_m'),s=localStorage.getItem('nemsto_s');
+  r.dataset.mode=M.includes(m)?m:matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';
+  r.dataset.syntax=S.includes(s)?s:'ide';
+}catch{}
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nemanja Stojanović","sameAs":["https://orcid.org/0009-0003-0570-0823","https://github.com/nemsto/nemsto.github.io"]}</script>
-<style>
-:root,[data-mode="dark"]{--bg:#1e1f22;--s:#26282e;--fg:#bcbec4;--m:#7a7e85;--l:#43454a}
-[data-mode="grey"]{--bg:#2b2f36;--s:#343942;--fg:#e4e7ec;--m:#9aa3b2;--l:#4b5260}
-[data-mode="light"]{--bg:#f6f7f9;--s:#ffffff;--fg:#1f242d;--m:#5c6675;--l:#d4dae3}
-
-:root,[data-syntax="ide"]{--kw:#cf8e6d;--str:#6aab73;--num:#d19a66;--a:#56a8f5;--ok:#59a869}
-[data-syntax="neon"]{--kw:#c678dd;--str:#98c379;--num:#e5c07b;--a:#61afef;--ok:#56b6c2}
-[data-syntax="solar"]{--kw:#d33682;--str:#2aa198;--num:#b58900;--a:#268bd2;--ok:#859900}
-
-*,*::before,*::after{box-sizing:border-box;border-radius:0}
-html{scroll-behavior:smooth}
-body{margin:0;padding:2.2rem 1.25rem 3.5rem;background:var(--bg);color:var(--fg);font:400 14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;transition:background .15s,color .15s}
-.w{max-width:74ch;margin:0 auto;border:1px solid var(--l);background:var(--bg)}
-a{color:var(--a);text-decoration:none;text-underline-offset:2px}a:hover{text-decoration:underline}
-.m{color:var(--m)}
-header,section,footer{padding:1.1rem 1.25rem;border-bottom:1px solid var(--l)}footer{border:0}
-h1{margin:0;font-size:1.25rem;font-weight:700}h1::before{content:"const ";color:var(--kw);font-weight:400}
-h2{margin:0;font-size:.82rem;font-weight:700;text-transform:lowercase;color:var(--fg)}h2::before{content:"// ";color:var(--m);font-weight:400}
-.row,.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 1rem}
-nav{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin-top:.85rem;padding-top:.7rem;border-top:1px solid var(--l);font-size:.86rem}
-nav a{color:var(--m)}nav a::before{content:"./";color:var(--kw)}nav a:hover{color:var(--fg);text-decoration:none}
-.r{margin-left:auto;display:flex;gap:.4rem;flex-wrap:wrap}
-button.cmd{font:500 .78rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--fg);background:var(--s);border:1px solid var(--l);padding:.28rem .55rem;cursor:pointer}
-button.cmd:hover{border-color:var(--a);color:var(--a)}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.75rem}
-.cv details{border-top:1px solid var(--l);padding:.5rem 0}.cv details:first-child{border:0;padding-top:0}
-summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-.cv-h{display:grid;grid-template-columns:8.25rem minmax(0,1fr) auto;gap:.2rem .85rem;align-items:baseline}
-.cv strong{color:var(--str);font-weight:600}
-.d{position:relative;padding-left:1rem;font-size:.82rem;color:var(--num);white-space:nowrap}
-.d::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:.45rem;height:.45rem;background:var(--l)}
-.d.live::before{background:var(--ok)}
-.t::after{content:"[+]";font-size:.78rem;color:var(--kw)}details[open] .t::after{content:"[-]";color:var(--a)}
-.cv ul{margin:.45rem 0 .1rem 9.1rem;padding-left:1rem;color:var(--m);font-size:.86rem}
-.kv{display:grid;grid-template-columns:8.25rem minmax(0,1fr);gap:.2rem .85rem;padding:.3rem 0;font-size:.88rem}.kv b{color:var(--fg);font-weight:400}.kv b::before{content:".";color:var(--kw)}
-.links-row{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:.45rem 1.25rem;font-size:.88rem}
-pre{margin:.65rem 0 0;padding:.8rem .95rem;background:var(--s);border:1px solid var(--l);overflow-x:auto;font-size:.78rem;line-height:1.5}
-.bib-kw{color:var(--kw)}.bib-str{color:var(--str)}.bib-num{color:var(--num)}
-@media(max-width:640px){.cv-h,.kv{grid-template-columns:1fr}.cv ul{margin-left:0}.r{margin-left:0}}
-@media print{body{background:#fff;color:#000;padding:0}.w{border:0}nav,button.cmd,.t{display:none}}
-</style>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nemanja Stojanović","sameAs":["https://orcid.org/0009-0003-0570-0823","https://github.com/nemsto/nemsto.github.io","https://gitlab.com/stojanne"]}</script>
 </head>
 <body>
-<div class="w">
-<header>
-    <div class="head">
-      <h1>Nemanja Stojanović <span class="m" style="font-size:.85rem;font-weight:400">(he/him)</span></h1>
-      <span class="m" style="font-size:.78rem">CC0-1.0</span>
+<div class="wrap">
+  <header>
+    <div class="head-row">
+      <h1>Nemanja Stojanović <span class="muted">(he/him)</span></h1>
     </div>
-    <p class="m" style="margin:.35rem 0 .75rem">B.A. LIS (2025), M.A. Information Science (student)<br>Student Assistant @IBI(HUB) &amp; Library Assistant @UL(FUB)</p>
+    <p class="subtitle">B.A. LIS (2025), M.A. Information Science (student)<br>Student Assistant @IBI(HUB) &amp; Library Assistant @UL(FUB)</p>
+    <p class="meta-line">I am a graduate student in Information Science at the Berlin School of Library and Information Science and work as a student assistant at the Chair of Information Retrieval.</p>
     <nav>
-      <a href="#cv">infos</a><a href="#skills">skills</a><a href="#pubs">pubs</a><a href="#links">contact</a>
-      <span class="r">
-        <button class="cmd" id="mode-btn" type="button" title="key: m">mode: dark</button>
-        <button class="cmd" id="syntax-btn" type="button" title="key: s">syntax: ide</button>
-      </span>
+      <a href="https://www.ibi.hu-berlin.de/de/institut/personen/stojanovic" target="_blank" rel="noopener">HUB</a>
+      <a href="https://www.polsoz.fu-berlin.de/bibliothek/mitarbeiter/team/stojanovic_n/index.html" target="_blank" rel="noopener">FUB</a>
+      <a href="https://github.com/nemsto/" target="_blank" rel="noopener">github</a>
+      <a href="https://gitlab.com/stojanne" target="_blank" rel="noopener">gitlab</a>
+      <a href="https://orcid.org/0009-0003-0570-0823" target="_blank" rel="noopener">ORCID</a>
+      <div class="nav-right">
+        <button class="cmd" id="mb" type="button"><kbd>(m)</kbd>ode: <span id="mv">dark</span></button>
+        <button class="cmd" id="sb" type="button"><kbd>(s)</kbd>yntax: <span id="sv">ide</span></button>
+      </div>
     </nav>
   </header>
   <main>
-    <section id="cv">
-      <div class="sec-head"><h2>infos</h2><button class="cmd" id="all" type="button">toggle all</button></div>
-      <div class="cv">
-        <details><summary><span class="cv-h"><span class="d live">2026-09–now</span><span><strong>Student Assistant</strong><br>Humboldt-Universität zu Berlin</span><span class="t"></span></span></summary><ul><li>Teaching support: courses and seminars.</li><li>Editorial series (BHR — Berliner Handreichungen zur Bibliotheks- und Informationswissenschaft): editorial work, metadata, infrastructure.</li></ul></details>
-        <details><summary><span class="cv-h"><span class="d live">2026-04–now</span><span><strong>M.A. Information Science</strong><br>Humboldt-Universität zu Berlin</span><span class="t"></span></span></summary><ul><li>Graduate studies at the Berlin School of Library and Information Science (IBI).</li></ul></details>
-        <details><summary><span class="cv-h"><span class="d live">2024-09–now</span><span><strong>Library Assistant</strong><br>Freie Universität Berlin</span><span class="t"></span></span></summary><ul><li>Access Services &amp; Weeding: Alma accounts, circulation, returns.</li><li>IT &amp; Collections: Primo, KOBV, PC/VPN, stacks, duplicates.</li></ul></details>
-        <details><summary><span class="cv-h"><span class="d">2024-03–2024-12</span><span><strong>Student Assistant</strong><br>German Institute for Human Rights</span><span class="t"></span></span></summary><ul><li>Cataloging: RDA in PICA (K10plus).</li><li>Operations: TYPO3 content service, interlibrary loan, holdings.</li></ul></details>
-        <details><summary><span class="cv-h"><span class="d">2021-10–2025-09</span><span><strong>B.A. LIS &amp; History (2.2)</strong><br>Humboldt-Universität zu Berlin</span><span class="t"></span></span></summary><ul><li>Minor: History (2.4).</li><li>Focus: provenance research on Nazi-looted cultural property.</li></ul></details>
-      </div>
-    </section>
-    <section id="skills">
-      <div class="sec-head"><h2>skills</h2></div>
-      <div class="kv"><b>indexing</b><span>RDA, PICA, K10plus, MARC21</span></div>
-      <div class="kv"><b>systems</b><span>Alma, Primo, Zotero, TYPO3, Linux, HTML, TeX</span></div>
-      <div class="kv"><b>interests</b><span>IR, Metadata, Information Governance, UX, Accessibility</span></div>
-    </section>
-    <section id="pubs">
-      <div class="sec-head"><h2>pubs</h2><button class="cmd" id="bib-btn" type="button">cp .bib</button></div>
-      <p style="margin:0 0 .25rem"><strong style="color:var(--str)">Provenienzforschung zu NS-Raubgut in Bibliotheken</strong></p>
-      <p style="margin:0;font-size:.82rem">
-        <span class="m">BHR <span style="color:var(--num)">566</span> (<span style="color:var(--num)">2025</span>), CC-BY-4.0,</span>
-        <a href="https://doi.org/10.18452/35711" target="_blank" rel="noopener">doi:10.18452/35711</a>,
-        <a href="https://edoc.hu-berlin.de/server/api/core/bitstreams/3c5c2801-a7ec-404d-82c5-af274c706bbf/content" target="_blank" rel="noopener">pdf</a>
-      </p>
-      <details style="margin-top:.65rem">
-        <summary class="m" style="font-size:.84rem">abstract &amp; bibtex</summary>
-        <p class="m" style="margin:.45rem 0 0;font-size:.86rem">Die vorliegende Bachelorarbeit untersucht die Darstellung der Provenienzforschung zu NS-Raubgut in Bibliotheken anhand eines Korpus von 70 deutschsprachigen Publikationen aus den Jahren 2014 bis 2024. Es wurden 53 Bibliotheken mit 58 Standorten im deutschsprachigen Raum als Akteure identifiziert. Dabei liegen die Forschungsschwerpunkte in Deutschland und Österreich, während in der Schweiz keine einschlägigen Projekte nachweisbar sind. Die Analyse zeigt, dass das Deutsche Zentrum Kulturgutverluste in Deutschland als prägende Förderinstitution fungiert. Methodisch dominieren standardisierte Verfahren, insbesondere systematische Bestandsprüfungen und Stichprobenuntersuchungen in Form von Erstchecks, die im Rahmen von Förderprogrammen durchgeführt werden. Die Ergebnisse werden überwiegend in Bibliothekskatalogen oder spezialisierten Datenbanken veröffentlicht. Als zentrale Herausforderungen nennt die Fachliteratur die schwierige Quellenlage und die Komplexität der Ermittlung von Erb:innen oder Rechtsnachfolger:innen. Außerdem geht hervor, dass die Provenienzforschung zu NS-Raubgut in Bibliotheken als Daueraufgabe verankert und durch feste Strukturen, gemeinsame Standards sowie eine nachhaltige Forschungsinfrastruktur gesichert werden sollte.</p>
-        <pre><code id="bib"><span class="bib-kw">@thesis</span>{stojanovic2025,author={<span class="bib-str">Stojanović, Nemanja</span>},title={<span class="bib-str">Provenienzforschung zu NS-Raubgut in Bibliotheken</span>},series={<span class="bib-str">Berliner Handreichungen zur Bibliotheks- und Informationswissenschaft</span>},number={<span class="bib-num">566</span>},year={<span class="bib-num">2025</span>},doi={<span class="bib-str">10.18452/35711</span>},note={<span class="bib-str">CC BY 4.0</span>}}</code></pre>
-      </details>
-    </section>
-    <section id="links">
+    <section id="stations">
       <div class="sec-head">
-        <h2>contact</h2>
-        <button class="cmd" id="mail" type="button" aria-label="E-Mail-Adresse kopieren: nemsto at posteo.com">nemsto [at] posteo.com</button>
+        <h2>stations</h2>
+        <button class="cmd" id="all" type="button">toggle all</button>
       </div>
-      <div class="links-row">
-        <a href="https://www.ibi.hu-berlin.de/de/institut/personen/stojanovic" target="_blank" rel="noopener">HUB</a>
-        <a href="https://www.polsoz.fu-berlin.de/bibliothek/mitarbeiter/team/stojanovic_n/index.html" target="_blank" rel="noopener">FUB</a>
-        <a href="https://github.com/nemsto/" target="_blank" rel="noopener">github</a>
-        <a href="https://orcid.org/0009-0003-0570-0823" target="_blank" rel="noopener"><span class="m">orcid:</span><span style="color:var(--num)">0009-0003-0570-0823</span></a>
+      <div class="cv-list">
+        <details class="cv-entry">
+          <summary><span class="cv-date live">2026-09–now</span><span><strong>Student Assistant</strong><br>Humboldt-Universität zu Berlin</span><span class="cv-toggle"></span></summary>
+          <ul class="cv-notes">
+            <li>Teaching support: courses and seminars.</li>
+            <li>BHR editorial work, metadata, infrastructure.</li>
+          </ul>
+        </details>
+        <details class="cv-entry">
+          <summary><span class="cv-date live">2026-04–now</span><span><strong>M.A. Information Science</strong><br>Humboldt-Universität zu Berlin</span><span class="cv-toggle"></span></summary>
+          <ul class="cv-notes">
+            <li>Graduate studies at IBI.</li>
+          </ul>
+        </details>
+        <details class="cv-entry">
+          <summary><span class="cv-date live">2024-09–now</span><span><strong>Library Assistant</strong><br>Freie Universität Berlin</span><span class="cv-toggle"></span></summary>
+          <ul class="cv-notes">
+            <li>Alma circulation, returns, weeding.</li>
+            <li>Primo, KOBV, PC/VPN, stacks, duplicates.</li>
+          </ul>
+        </details>
+        <details class="cv-entry">
+          <summary><span class="cv-date">2024-03–2024-12</span><span><strong>Student Assistant</strong><br>German Institute for Human Rights</span><span class="cv-toggle"></span></summary>
+          <ul class="cv-notes">
+            <li>RDA in PICA (K10plus).</li>
+            <li>TYPO3, interlibrary loan, holdings.</li>
+          </ul>
+        </details>
+        <details class="cv-entry">
+          <summary><span class="cv-date">2021-10–2025-09</span><span><strong>B.A. Library- and Information Science</strong><br>Humboldt-Universität zu Berlin</span><span class="cv-toggle"></span></summary>
+          <ul class="cv-notes">
+            <li>Minor: <strong>History</strong>. My focus is on the provenance research of Nazi-looted cultural property at the Novemberpogrome 1938.</li>
+            <li>Thesis: <strong>Provenienzforschung zu NS-Raubgut in Bibliotheken</strong>, <a href="https://doi.org/10.18452/35711" target="_blank" rel="noopener">doi:10.18452/35711</a>, <a href="https://edoc.hu-berlin.de/server/api/core/bitstreams/3c5c2801-a7ec-404d-82c5-af274c706bbf/content" target="_blank" rel="noopener">pdf</a>
+            </li>
+          </ul>
+        </details>
       </div>
     </section>
   </main>
-  <footer class="row" style="font-size:.78rem"><span>CC0-1.0 // 2027, Nemanja Stojanović</span><span>[m] mode // [s] syntax // [1–4] jump</span></footer>
+  <footer>
+    <span>CC0-1.0 // 2027, Nemanja Stojanović</span>
+  </footer>
 </div>
 <script>
 (()=>{
-  const r=document.documentElement,mb=document.getElementById('mode-btn'),sb=document.getElementById('syntax-btn');
-  const sync=()=>{mb.textContent='mode: '+r.dataset.mode;sb.textContent='syntax: '+r.dataset.syntax};
-  const cycle=(attr,list,key)=>{r.dataset[attr]=list[(list.indexOf(r.dataset[attr])+1)%list.length];localStorage.setItem(key,r.dataset[attr]);sync()};
+  const r=document.documentElement,mb=document.getElementById('mb'),sb=document.getElementById('sb'),mv=document.getElementById('mv'),sv=document.getElementById('sv');
+  const sync=()=>{mv.textContent=r.dataset.mode;sv.textContent=r.dataset.syntax};
+  const cycle=(a,l,k)=>{const v=l[(l.indexOf(r.dataset[a])+1)%l.length];r.dataset[a]=v;try{localStorage.setItem(k,v)}catch{}sync()};
   sync();
-  mb.onclick=()=>cycle('mode',MODES,'nemsto-mode');
-  sb.onclick=()=>cycle('syntax',SYNTAX,'nemsto-syntax');
-  const ds=[...document.querySelectorAll('.cv details')];
-  all.onclick=()=>{const o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o)};
-  const cp=(el,txt,msg)=>{const o=el.textContent;navigator.clipboard?.writeText(txt).then(()=>{el.textContent=msg;setTimeout(()=>el.textContent=o,1300)})};
-  document.getElementById('bib-btn').onclick=e=>cp(e.target,bib.textContent,'copied');
-  mail.onclick=e=>{const m='nemsto@posteo.com';cp(e.target,m,'cp:'+m)};
-  const j={'1':'cv','2':'skills','3':'pubs','4':'links'};
-  addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='m')mb.click();if(e.key==='s')sb.click();if(j[e.key])location.hash=j[e.key]});
+  mb.onclick=()=>cycle('mode',M,'nemsto_m');
+  sb.onclick=()=>cycle('syntax',S,'nemsto_s');
+  const ds=[...document.querySelectorAll('.cv-entry')];
+  document.getElementById('all').onclick=()=>{const o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o)};
+  const bibBtn=document.getElementById('bib-btn'),bib=document.getElementById('bib');
+  bibBtn.onclick=e=>{
+    e.stopPropagation();
+    const o=bibBtn.textContent;
+    navigator.clipboard?.writeText(bib.textContent).then(()=>{bibBtn.textContent='copied';setTimeout(()=>bibBtn.textContent=o,1300)});
+  };
+  addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+    if(e.key==='m')mb.click();
+    if(e.key==='s')sb.click();
+  });
 })();
 </script>
 </body>
