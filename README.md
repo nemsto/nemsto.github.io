@@ -1,6 +1,6 @@
 Hey everyone,
 
-this repository is simply a digital card on GitHub – no ads, tracking, or external links beyond the profiles below.
+this repository is simply a static digital card on GitHub, that means no ads, tracking, or external links beyond the profiles below. It's also a small playground for learning web basics like HTML, CSS, and JavaScript.
 
 If you need to get in touch, you can use the contact details on my institutional profile pages:
 
