@@ -1,8 +1,10 @@
 Hey everyone,
 
-this repository is simply a static digital card on GitHub, that means no ads, tracking, or external links beyond the profiles below. It's also a small playground for learning web basics like HTML, CSS, and JavaScript.
+this repository is essentially a static digital card on GitHub Pages, meaning there are no ads, tracking, or external links beyond the profiles listed below. It also serves as a small sandbox for learning web basics such as HTML, CSS and JavaScript. Please don't take it so seriously.
 
 If you need to get in touch, you can use the contact details on my institutional profile pages:
 
-- [FU Berlin – BSwO](https://www.polsoz.fu-berlin.de/bibliothek/mitarbeiter/team/stojanovic_n/index.html)
-- [HU Berlin – IBI](https://www.ibi.hu-berlin.de/de/institut/personen/stojanovic)
+- [<https://www.polsoz.fu-berlin.de/bibliothek/mitarbeiter/team/stojanovic_n/index.html>](https://www.polsoz.fu-berlin.de/bibliothek/mitarbeiter/team/stojanovic_n/index.html)
+- [<https://www.ibi.hu-berlin.de/de/institut/personen/stojanovic>](https://www.ibi.hu-berlin.de/de/institut/personen/stojanovic)
+
+Cheerio!
