@@ -74,6 +74,7 @@
     cv: document.getElementById('cv'),
     zv: document.getElementById('zv'),
     helpBar: document.getElementById('help-bar'),
+    secDetails: document.querySelector('.sec-details'),
     filterBtn: document.getElementById('filter-btn'),
     filterWrap: document.getElementById('filter-wrap'),
     filterInput: document.getElementById('filter-input'),
@@ -82,6 +83,7 @@
     entries: [...document.querySelectorAll('.cv-entry')],
     copyButtons: [...document.querySelectorAll('.copy-btn')],
     lastCommit: document.getElementById('last-commit'),
+    copyrightYear: document.getElementById('copyright-year'),
     statusLive: document.getElementById('status-live'),
   };
 
@@ -114,7 +116,9 @@
     const visible = refs.entries.filter((d) => !d.hidden);
     const allOpen = visible.length > 0 && visible.every((d) => d.open);
     refs.all.setAttribute('aria-expanded', String(allOpen));
-    refs.all.textContent = allOpen ? 'collapse all' : 'toggle all';
+    refs.all.innerHTML = allOpen
+      ? '<kbd>a</kbd> collapse --all'
+      : '<kbd>a</kbd> expand --all';
   };
 
   const cycle = (prop, list, storageKey) => {
@@ -139,6 +143,7 @@
 
   const setFilterOpen = (open) => {
     if (!refs.filterWrap || !refs.filterBtn || !refs.filterInput) return;
+    if (open && refs.secDetails) refs.secDetails.open = true;
     refs.filterWrap.hidden = !open;
     refs.filterBtn.setAttribute('aria-expanded', String(open));
     if (open) {
@@ -169,7 +174,6 @@
     syncToggleAll();
   };
 
-  // Display controls
   refs.mb?.addEventListener('click', () => cycle('modePref', MODES, 'nemsto_m'));
   refs.sb?.addEventListener('click', () => cycle('syntax', SYNTAX, 'nemsto_s'));
   refs.fb?.addEventListener('click', () => cycle('font', FONTS, 'nemsto_f'));
@@ -177,13 +181,18 @@
   refs.zb?.addEventListener('click', () => cycle('size', ZOOM, 'nemsto_z'));
   refs.rb?.addEventListener('click', resetAll);
 
-  // Help & Filter
   refs.hb?.addEventListener('click', () => setHelpOpen(refs.helpBar.hidden));
-  refs.filterBtn?.addEventListener('click', () => setFilterOpen(refs.filterWrap.hidden));
+  refs.filterBtn?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setFilterOpen(refs.filterWrap.hidden);
+  });
   refs.filterInput?.addEventListener('input', applyFilter);
 
-  // Toggle all & per-entry sync
-  refs.all?.addEventListener('click', () => {
+  refs.all?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (refs.secDetails) refs.secDetails.open = true;
     const visible = refs.entries.filter((d) => !d.hidden);
     const openAll = !visible.every((d) => d.open);
     visible.forEach((d) => {
@@ -193,7 +202,6 @@
   });
   refs.entries.forEach((d) => d.addEventListener('toggle', syncToggleAll));
 
-  // Copy buttons
   refs.copyButtons.forEach((btn) => {
     btn.addEventListener('click', async () => {
       const text = btn.dataset.copy;
@@ -210,20 +218,25 @@
     });
   });
 
-  // Live OS theme change
   media.addEventListener('change', () => {
     if (state.modePref === 'auto') applyAndSync();
   });
 
-  // Open all entries for printing, restore afterwards
   let prePrintState = null;
+  let prePrintSecOpen = null;
   window.addEventListener('beforeprint', () => {
+    prePrintSecOpen = refs.secDetails ? refs.secDetails.open : null;
+    if (refs.secDetails) refs.secDetails.open = true;
     prePrintState = refs.entries.map((d) => d.open);
     refs.entries.forEach((d) => {
       d.open = true;
     });
   });
   window.addEventListener('afterprint', () => {
+    if (refs.secDetails && prePrintSecOpen !== null) {
+      refs.secDetails.open = prePrintSecOpen;
+    }
+    prePrintSecOpen = null;
     if (!prePrintState) return;
     refs.entries.forEach((d, i) => {
       d.open = Boolean(prePrintState[i]);
@@ -232,19 +245,18 @@
     syncToggleAll();
   });
 
-  // Deep-link: open matching <details> when hash targets one
   const openHashTarget = () => {
     const id = location.hash.slice(1);
     if (!id) return;
     const target = document.getElementById(id);
     if (target?.classList.contains('cv-entry')) {
+      if (refs.secDetails) refs.secDetails.open = true;
       target.open = true;
       syncToggleAll();
     }
   };
   window.addEventListener('hashchange', openHashTarget);
 
-  // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
 
@@ -277,23 +289,33 @@
       c: refs.cb,
       z: refs.zb,
       r: refs.rb,
+      a: refs.all,
     };
     shortcuts[e.key]?.click();
   });
 
-  // Last GitHub commit with sessionStorage cache
+  const applyYearFromIso = (iso) => {
+    if (!refs.copyrightYear) return;
+    const match = String(iso || '').match(/\b(20\d{2})\b/);
+    const year = match ? match[1] : String(new Date().getFullYear());
+    refs.copyrightYear.textContent = year;
+    refs.copyrightYear.setAttribute('datetime', year);
+  };
+
   if (refs.lastCommit) {
     const applyCommitDate = (iso) => {
       const date = iso.slice(0, 10);
       refs.lastCommit.textContent = date;
       refs.lastCommit.setAttribute('datetime', date);
       refs.lastCommit.setAttribute('title', iso);
+      applyYearFromIso(iso);
     };
 
     const cached = readStorage(sessionStorage, COMMIT_CACHE_KEY);
     if (cached) {
       applyCommitDate(cached);
     } else {
+      applyYearFromIso('');
       fetch('https://api.github.com/repos/nemsto/nemsto.github.io/commits?per_page=1')
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
@@ -304,6 +326,8 @@
         })
         .catch(() => {});
     }
+  } else {
+    applyYearFromIso('');
   }
 
   applyAndSync();
